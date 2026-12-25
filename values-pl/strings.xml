@@ -123,6 +123,7 @@ Gdy naciśniesz \"Zgłoś\", zostanie otworzony nowy e-mail z załączonymi dany
     <string name="bookmarks_none">Nie dodano żadnych zakładek.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Rozwiń do połowy</string>
+    <string name="categories_edit">Edytuj</string>
     <string name="categories_new">Utwórz kategorię</string>
     <string name="categories_title">Kategorie</string>
     <string name="character_counter_content_description">%1$d z %2$d znaków</string>
@@ -165,6 +166,8 @@ Gdy naciśniesz \"Zgłoś\", zostanie otworzony nowy e-mail z załączonymi dany
     <string name="display_settings_brightness">Jasność</string>
     <string name="display_settings_brightness_auto_desc">Automatyczna zmiana jasności</string>
     <string name="display_settings_content_invert">Odwróć kolory</string>
+    <string name="display_settings_content_invert_images">Obrazy</string>
+    <string name="display_settings_content_invert_page">Strona</string>
     <string name="display_settings_fixed_layout_note">Ta strona ma ustalony układ. Większość modyfikacji wyglądu została wyłączona.</string>
     <string name="display_settings_flow">Układ</string>
     <string name="display_settings_flow_auto">Auto</string>
@@ -338,6 +341,12 @@ Aby rozwiązać ten problem, otwórz książkę, z której próbujesz wykonać e
     <string name="permissions_exit">Wyjdź</string>
     <string name="permissions_explanation">Lithium potrzebuje dostępu do pamięci telefonu, by móc znaleźć i otwierać książki.</string>
     <string name="permissions_title">Wymagane uprawnienie dostępu do pamięci telefonu</string>
+    <string name="pick_color_cancel">Anuluj</string>
+    <string name="pick_color_ok">OK</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Przykładowy tekst</string>
+    <string name="pick_color_title">Wybierz kolor</string>
     <string name="pref_app_theme_battery_saver">Ustawione przez program oszczędzający baterię</string>
     <string name="pref_app_theme_dark">Ciemny</string>
     <string name="pref_app_theme_light">Jasny</string>
@@ -447,8 +456,6 @@ Synchronizowane pliki wliczają się do Twojego limitu miejsca w Google Drive."<
     <string name="theme_builtin_name_night">Noc</string>
     <string name="theme_builtin_name_night_amoled">Połnoc</string>
     <string name="theme_builtin_name_sepia">Sepia</string>
-    <string name="theme_color_dialog_ok">OK</string>
-    <string name="theme_color_dialog_title">Wybierz kolor</string>
     <string name="theme_colors_header">Kolory</string>
     <string name="theme_delete_dialog_cancel">Anuluj</string>
     <string name="theme_delete_dialog_message">Usunąć motyw?</string>

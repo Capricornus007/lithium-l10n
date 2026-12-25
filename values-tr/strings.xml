@@ -123,6 +123,7 @@ Eğer \"Bildir\"e basarsanız, hata ayıklama verileri ekli bir e-posta açılac
     <string name="bookmarks_none">Hiçbir yer imi eklenmedi.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Yarım genişlet</string>
+    <string name="categories_edit">Düzenle</string>
     <string name="categories_new">Kategori oluştur</string>
     <string name="categories_title">Kategoriler</string>
     <string name="character_counter_content_description">Girilen karakter: %1$d / %2$d</string>
@@ -165,6 +166,8 @@ Eğer \"Bildir\"e basarsanız, hata ayıklama verileri ekli bir e-posta açılac
     <string name="display_settings_brightness">Parlaklık</string>
     <string name="display_settings_brightness_auto_desc">Otomatik parlaklık</string>
     <string name="display_settings_content_invert">Renkleri ters çevir</string>
+    <string name="display_settings_content_invert_images">Resimler</string>
+    <string name="display_settings_content_invert_page">Sayfa</string>
     <string name="display_settings_fixed_layout_note">Bu bir Sabit Düzen sayfasıdır. Çoğu özelleştirme devre dışı bırakıldı.</string>
     <string name="display_settings_flow">Sayfa Biçimi</string>
     <string name="display_settings_flow_auto">Otomatik</string>
@@ -338,6 +341,12 @@ Bunu çözmek için, lütfen dışa aktarmaya çalıştığınız kitabı açın
     <string name="permissions_exit">Çıkış</string>
     <string name="permissions_explanation">Lithium, kitapları bulmak ve okumak için depolama iznine ihtiyaç duyuyor.</string>
     <string name="permissions_title">Depolama izni gerekli</string>
+    <string name="pick_color_cancel">İptal</string>
+    <string name="pick_color_ok">Tamam</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Örnek metin</string>
+    <string name="pick_color_title">Bir renk seç</string>
     <string name="pref_app_theme_battery_saver">Pil Tasarrufu tarafından ayarla</string>
     <string name="pref_app_theme_dark">Koyu</string>
     <string name="pref_app_theme_light">Açık</string>
@@ -447,8 +456,6 @@ Bu özellik tarafından kullanılan alan, Google Drive depolama kotanızdan kull
     <string name="theme_builtin_name_night">Gece</string>
     <string name="theme_builtin_name_night_amoled">Gece yarısı</string>
     <string name="theme_builtin_name_sepia">Sepya</string>
-    <string name="theme_color_dialog_ok">TAMAM</string>
-    <string name="theme_color_dialog_title">Bir renk seç</string>
     <string name="theme_colors_header">Renkler</string>
     <string name="theme_delete_dialog_cancel">İptal</string>
     <string name="theme_delete_dialog_message">Tema silinsin mi?</string>

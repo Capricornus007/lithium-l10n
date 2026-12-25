@@ -123,6 +123,7 @@ Si presionas \"Reportar\" se enviará un correo con los datos del problema adjun
     <string name="bookmarks_none">No se agregaron señaladores.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Desplegar hasta la mitad</string>
+    <string name="categories_edit">Editar</string>
     <string name="categories_new">Crear categoría</string>
     <string name="categories_title">Categorías</string>
     <string name="character_counter_content_description">Caracteres introducidos: %1$d de %2$d</string>
@@ -165,6 +166,8 @@ Si presionas \"Reportar\" se enviará un correo con los datos del problema adjun
     <string name="display_settings_brightness">Brillo</string>
     <string name="display_settings_brightness_auto_desc">Brillo automático</string>
     <string name="display_settings_content_invert">Invertir colores</string>
+    <string name="display_settings_content_invert_images">Imágenes</string>
+    <string name="display_settings_content_invert_page">Página</string>
     <string name="display_settings_fixed_layout_note">El diseño de esta página se encuentra inalterable. La mayoría de la personalización ha sido desactivada.</string>
     <string name="display_settings_flow">Flujo</string>
     <string name="display_settings_flow_auto">Automático</string>
@@ -338,6 +341,12 @@ Para solucionar esto, por favor abrir el libro que del que se está intentando e
     <string name="permissions_exit">Salir</string>
     <string name="permissions_explanation">Lithium necesita acceso al almacenamiento para leer y encontrar libros.</string>
     <string name="permissions_title">Se requieren permisos de almacenamiento</string>
+    <string name="pick_color_cancel">Cancelar</string>
+    <string name="pick_color_ok">Aceptar</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Texto de ejemplo</string>
+    <string name="pick_color_title">Elegir un color</string>
     <string name="pref_app_theme_battery_saver">Establecido por Ahorro de Energía</string>
     <string name="pref_app_theme_dark">Oscuro</string>
     <string name="pref_app_theme_light">Claro</string>
@@ -447,8 +456,6 @@ El espacio utilizado por esta característica se reduce de tu cuota de almacenam
     <string name="theme_builtin_name_night">Noche</string>
     <string name="theme_builtin_name_night_amoled">Medianoche</string>
     <string name="theme_builtin_name_sepia">Sepia</string>
-    <string name="theme_color_dialog_ok">Aceptar</string>
-    <string name="theme_color_dialog_title">Escoge un color</string>
     <string name="theme_colors_header">Colores</string>
     <string name="theme_delete_dialog_cancel">Cancelar</string>
     <string name="theme_delete_dialog_message">¿Eliminar tema?</string>

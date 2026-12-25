@@ -13,6 +13,8 @@
  "pref_series_in_drawer_title": "Show series in drawer",
  "pref_series_metadata_title": "Show series metadata",
  "display_settings_content_invert": "Invert",
+ "display_settings_content_invert_images": "Images",
+ "display_settings_content_invert_page": "Page",
  "action_invert_rotation": "Invert Rotation",
  "no_books_series": "No books in series",
  "series_title": "Series"

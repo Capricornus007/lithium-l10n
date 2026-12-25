@@ -3,7 +3,7 @@
 #
 # 用法：
 #   python3 audit.py <res 目錄> [--locales zh-rTW,zh-rHK,...] [--all]
-#     <res 目錄> 例：build-0.25.2/app-patched/res
+#     <res 目錄> 例：build-0.26.0.2/app-patched/res
 #     --all      連 WARN 一起列出（預設只列 ERROR 與 WARN 統計）
 #
 # 分級：
@@ -24,7 +24,7 @@
 #
 # 「library 字串」= Google AppCompat/Material/Play Services 自带的譯文，
 # 一律不動（規則 14：對方有且更好就沿用），因此 D/F/G 只套在 app 自己的字串上。
-# app 字串清單来自 app_strings.tsv（343 條）與 patch-strings.json（lithiumpatch 新增）。
+# app 字串清單来自 app_strings.tsv（350 條）與 patch-strings.json（lithiumpatch 新增）。
 import os, re, sys, json, html, xml.etree.ElementTree as ET
 from collections import defaultdict
 
@@ -113,10 +113,12 @@ def main():
     if os.path.exists(tsv):
         for line in open(tsv, encoding='utf-8'):
             appkeys.add(line.split('\t')[0])
-    pj = os.path.join(HERE, 'build-0.25.2', 'patch-strings.json')
-    if os.path.exists(pj):
-        appkeys |= set(json.load(open(pj, encoding='utf-8')))
-    # 這輪新加的 17 個 lithiumpatch 介面字串（萬一 patch-strings.json 不在同一層）
+    for pj in (os.path.join(HERE, 'build-0.26.0.2', 'patch-strings.json'),
+               os.path.join(HERE, 'patch-strings.json')):
+        if os.path.exists(pj):
+            appkeys |= set(json.load(open(pj, encoding='utf-8')))
+            break
+    # 這輪新加的 19 個 lithiumpatch 介面字串（萬一 patch-strings.json 不在同一層）
     appkeys |= {k for k in load(resdir, 'default')['strings']
                 if k.startswith(('pref_series', 'pref_dict', 'pref_hyphenation', 'pref_progress_badge',
                                  'pref_no_page', 'pref_fullscreen_bleed', 'pref_hide_', 'pref_disable_dict',
@@ -239,6 +241,8 @@ def main():
             # --- E. 跳脫 ---
             if re.search(r'\\\\(?=[\u4e00-\u9fff])', tr):
                 errors.append(f'{tag(loc,key)} 雙反斜線誤跳脫（會顯示出反斜線）：{tr!r}')
+            if re.search(r"\\\\{2,}'", tr):
+                errors.append(f'{tag(loc,key)} 多重反斜線跳脫單引號（會顯示出反斜線）：{tr!r}')
             if re.search(r'(?<!\\)[\'’]', tr) and not (tr.startswith('"') and tr.endswith('"')) \
                and re.search(r'[A-Za-z\u4e00-\u9fff][\'’]', tr):
                 errors.append(f'{tag(loc,key)} 單引號未跳脫：{tr!r}')

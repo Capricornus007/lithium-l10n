@@ -1,17 +1,12 @@
 {
   "_comment": [
-    "本輪（0.25.2 / build 107）新寫或改寫的譯文，喂給 merge-l10n.py。",
-    "涵蓋兩類：",
-    "1) page_number_label —— lithiumpatch 的 percentage 補丁把英文原文從「%1$d/%2$d」",
-    "   改成「%3$d%% chapter  |  %1$d/%2$d %4$d%%」，原文變了就要重翻（規則 14／34）。",
-    "2) lithiumpatch 新增的 17 個介面字串（原本寫死在 preferences.xml／layout／menu 的英文，",
-    "   已用 localize-patch-strings.py 轉成 @string 資源）——全語系補齊（規則 33）。",
-    "術語依 lith-glossary.md；側欄=TW、侧边栏=CN、menü=de、menú lateral=es、panel boczny=pl、",
-    "menu lateral=pt-rBR、menü=tr、боковое меню=ru，皆沿用上一版既有譯法的用詞。",
-    "dict_names（字典識別名 webster1913）屬技術值、同時是 entryValues，刻意不翻。",
-    "3) 2026-10-23 追加：EN 原文用引號包住並含真實換行的段落字串（錯誤訊息／同步摘要），上一版繁簡中文把段落壓成一整句——依規則 34「標記／換行逐條一致」補回 \n\n 分段，共 16 條（zh-rTW 5、zh-rHK 5、zh-rCN 6）。",
-    "4) 2026-10-23 追加：上游 pl／pt-rBR 的 pro_welcome_message 本身有缺陷（漏掉一組 &lt;br/&gt;&lt;br/&gt;、pt-rBR 的標記被寫破成 &lt;br/&lt;br/&gt;、Synchronizacja:: 雙冒號、句號後缺空格、专有名词 Dysku Google／Sync 被翻）——依規則 34／35 修正，標記逐條與英文對齊。",
-    "5) 2026-10-23 追加：pl 是全部語系裡唯一把產品名翻成「Dysk Google」的（pt-rBR/es/tr/de/ru 一律保留 Google Drive）——依規則 35「專有名詞不翻」與跨語系一致性，pl 的 4 處改為 Google Drive（保留波蘭語變格句式）。"
+    "本輪（0.26.0.2 / build 111）新寫或改寫的譯文，餵給 merge-l10n.py。",
+    "0.26.0.2 上游新增 7 條字串（categories_edit、pick_color_*），移除 theme_color_dialog_ok／theme_color_dialog_title；",
+    "字串 page_number_label 的英文原文由 lithiumpatch 的 percentage 補丁改寫（%3$d%% chapter  |  %1$d/%2$d %4$d%%）。",
+    "lithiumpatch 相容補丁新增 19 個介面字串（原 preferences.xml／layout／menu 的硬編碼英文，",
+    "已用 localize-patch-strings.py 轉成 @string 資源；0.26.0.2 多了 contentDescription 的 Images／Page）——全語系補齊。",
+    "zh-rTW／zh-rHK 沿用上一版 0.25.2 的既有譯文（英文未變動），其他語系沿用上游 0.26.0.2 或上一版成品。",
+    "dict_names（字典識別名 webster1913）屬技術值、同時是 entryValues，刻意不翻。"
   ],
   "zh-rTW": {
     "page_number_label": "%3$d%% 章  |  %1$d/%2$d %4$d%%",
@@ -37,7 +32,16 @@
     "error_content_missing_message": "\"這部分的內容遺失了，無法顯示。\n\n如果不重要，可以跳過，繼續閱讀。\"",
     "error_content_unsupported_message": "\"這部分用了 Lithium 不支援的格式，無法顯示。\n\n如果不重要，可以跳過，繼續閱讀。\"",
     "export_failed_annotations_need_upgrade": "\"有一或多筆註解是用舊版應用程式建立的，資料庫裡缺少部分資料。\n\n要解決這個問題，請開啟要匯出的書，到註解清單中逐一打開缺少文字的註解，然後再試一次匯出。\"",
-    "pref_sync_summary": "\"同步功能會使用你的 Google Drive 帳號，在各裝置間備份並同步你的閱讀位置、螢光標記、筆記、書籤和其他資料。\n\n書本身目前不會備份或同步。\n\n此功能佔用的空間會算入你的 Google Drive 儲存空間額度。\""
+    "pref_sync_summary": "\"同步功能會使用你的 Google Drive 帳號，在各裝置間備份並同步你的閱讀位置、螢光標記、筆記、書籤和其他資料。\n\n書本身目前不會備份或同步。\n\n此功能佔用的空間會算入你的 Google Drive 儲存空間額度。\"",
+    "categories_edit": "編輯",
+    "pick_color_cancel": "取消",
+    "pick_color_ok": "確定",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "範例文字",
+    "pick_color_title": "選擇顏色",
+    "display_settings_content_invert_images": "圖片",
+    "display_settings_content_invert_page": "頁面"
   },
   "zh-rHK": {
     "page_number_label": "%3$d%% 章  |  %1$d/%2$d %4$d%%",
@@ -63,7 +67,16 @@
     "error_content_missing_message": "\"這部分的內容遺失了，無法顯示。\n\n如果不重要，可以跳過，繼續閱讀。\"",
     "error_content_unsupported_message": "\"這部分用了 Lithium 不支援的格式，無法顯示。\n\n如果不重要，可以跳過，繼續閱讀。\"",
     "export_failed_annotations_need_upgrade": "\"有一或多筆註解是用舊版應用程式建立的，資料庫裡缺少部分資料。\n\n要解決這個問題，請開啟要導出的書，到註解清單中逐一打開缺少文字的註解，然後再試一次導出。\"",
-    "pref_sync_summary": "\"同步功能會使用你的 Google Drive 帳號，在各裝置間備份並同步你的閱讀位置、螢光標記、筆記、書籤和其他資料。\n\n書本身目前不會備份或同步。\n\n此功能佔用的空間會算入你的 Google Drive 儲存空間額度。\""
+    "pref_sync_summary": "\"同步功能會使用你的 Google Drive 帳號，在各裝置間備份並同步你的閱讀位置、螢光標記、筆記、書籤和其他資料。\n\n書本身目前不會備份或同步。\n\n此功能佔用的空間會算入你的 Google Drive 儲存空間額度。\"",
+    "categories_edit": "編輯",
+    "pick_color_cancel": "取消",
+    "pick_color_ok": "確定",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "範例文字",
+    "pick_color_title": "選擇顏色",
+    "display_settings_content_invert_images": "圖片",
+    "display_settings_content_invert_page": "頁面"
   },
   "zh-rCN": {
     "page_number_label": "%3$d%% 章  |  %1$d/%2$d %4$d%%",
@@ -89,7 +102,16 @@
     "error_content_unsupported_message": "\"这本书的这部分用了 Lithium 不支持的格式，无法显示。\n\n如果不重要，可以跳过并继续阅读。\"",
     "export_failed_annotations_need_upgrade": "\"部分批注是在旧版本里创建的，在数据库里缺少文字。\n\n请打开这本书，在批注列表中逐条点开缺少文字的批注，然后重试导出。\"",
     "pref_sync_summary": "\"同步会用你的 Google Drive 账户，备份你的阅读位置、荧光标记、笔记和其他数据，并在你的各设备间保持同步。\n\n书本身暂不备份或同步。\n\n此功能占用的空间会计入你的 Google Drive 容量。\"",
-    "book_failed_error_message": "\"加载这本书时出错。\n\n点击\\\"报告\\\"会打开一封邮件，并附上调试数据。\""
+    "book_failed_error_message": "\"加载这本书时出错。\n\n点击\\\"报告\\\"会打开一封邮件，并附上调试数据。\"",
+    "categories_edit": "編輯",
+    "pick_color_cancel": "取消",
+    "pick_color_ok": "確定",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "示例文本",
+    "pick_color_title": "选择颜色",
+    "display_settings_content_invert_images": "图片",
+    "display_settings_content_invert_page": "页面"
   },
   "de": {
     "page_number_label": "%3$d%% Kapitel  |  %1$d/%2$d %4$d%%",
@@ -109,7 +131,16 @@
     "display_settings_content_invert": "Farben umkehren",
     "action_invert_rotation": "Rotation umkehren",
     "no_books_series": "Keine Bücher in der Serie",
-    "series_title": "Serien"
+    "series_title": "Serien",
+    "categories_edit": "Bearbeiten",
+    "pick_color_cancel": "Abbrechen",
+    "pick_color_ok": "OK",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "Beispieltext",
+    "pick_color_title": "Farbe auswählen",
+    "display_settings_content_invert_images": "Bilder",
+    "display_settings_content_invert_page": "Seite"
   },
   "es": {
     "page_number_label": "%3$d%% cap.  |  %1$d/%2$d %4$d%%",
@@ -133,7 +164,16 @@
     "book_delete_dialog_title_multi": {
       "one": "¿Eliminar %1$d libro?",
       "other": "¿Eliminar %1$d libros?"
-    }
+    },
+    "categories_edit": "Editar",
+    "pick_color_cancel": "Cancelar",
+    "pick_color_ok": "Aceptar",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "Texto de ejemplo",
+    "pick_color_title": "Elegir un color",
+    "display_settings_content_invert_images": "Imágenes",
+    "display_settings_content_invert_page": "Página"
   },
   "pl": {
     "page_number_label": "%3$d%% rozdz.  |  %1$d/%2$d %4$d%%",
@@ -157,7 +197,16 @@
     "pro_welcome_message": "Lithium Pro odblokowuje funkcje Pro w normalnej wersji aplikacji Lithium. Możesz uruchamiać Lithium tak jak zawsze. Masz teraz dostęp do wszystkich funkcji Pro, w tym: &lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Synchronizacja:&lt;/b&gt; Zabezpiecz swoje dane w kopii zapasowej i synchronizuj pomiędzy urządzeniami korzystającymi z Twojego konta Google Drive. Pliki książek nie są obecnie uwzględnione w kopii zapasowej ani synchronizowane.&lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Własne motywy:&lt;/b&gt; Twórz własne motywy lub edytuj istniejące. W tym celu otwórz Ustawienia wyświetlania podczas czytania książki, i dotknij ikonkę \\\"Więcej\\\" w sekcji Motyw.&lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Więcej kolorów zaznaczenia tekstu&lt;/b&gt; &lt;br/&gt;&lt;br/&gt; Uwaga: Jeśli odinstalujesz Lithium Pro, stracisz dostęp do funkcji Pro.",
     "pref_sync_enabled_title": "Synchronizuj z Google Drive",
     "pref_sync_revoke_access_dialog_message": "Cofnąć dostęp Lithium do Twojego konta Google Drive?",
-    "pref_sync_summary": "\"Synchronizacja korzysta z Twojego konta Google Drive do zapisywania Twojej pozycji w książce, zaznaczeń, notatek, zakładek i innych danych, i synchronizowania ich pomiędzy Twoimi urządzeniami.\n\nPliki książek nie są obecnie uwzględniane w kopii zapasowej ani synchronizowane.\n\nSynchronizowane pliki wliczają się do Twojego limitu miejsca w Google Drive.\""
+    "pref_sync_summary": "\"Synchronizacja korzysta z Twojego konta Google Drive do zapisywania Twojej pozycji w książce, zaznaczeń, notatek, zakładek i innych danych, i synchronizowania ich pomiędzy Twoimi urządzeniami.\n\nPliki książek nie są obecnie uwzględniane w kopii zapasowej ani synchronizowane.\n\nSynchronizowane pliki wliczają się do Twojego limitu miejsca w Google Drive.\"",
+    "categories_edit": "Edytuj",
+    "pick_color_cancel": "Anuluj",
+    "pick_color_ok": "OK",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "Przykładowy tekst",
+    "pick_color_title": "Wybierz kolor",
+    "display_settings_content_invert_images": "Obrazy",
+    "display_settings_content_invert_page": "Strona"
   },
   "pt-rBR": {
     "page_number_label": "%3$d%% cap.  |  %1$d/%2$d %4$d%%",
@@ -178,7 +227,16 @@
     "action_invert_rotation": "Inverter rotação",
     "no_books_series": "Nenhum livro nesta série",
     "series_title": "Séries",
-    "pro_welcome_message": "Lithium Pro desbloqueia as opções Pro no aplicativo Lithium normal. Você poderá continuar usando Lithium normalmente. Você terá acesso a todas as opções Pro, incluindo as seguintes: &lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Sincronização:&lt;/b&gt; Mantenha seus dados em backup e sincronizados em todos os seus dispositivos usando sua conta do Google Drive. Os livros em si não são atualmente submetidos a backup ou sincronizados.&lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Temas personalizados:&lt;/b&gt; Crie seus próprios temas, ou edite os temas existentes, abrindo as Opções de Visualização durante a leitura de um livro e tocando no ícone de Mais em Tema.&lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Mais cores para destaque&lt;/b&gt; &lt;br/&gt;&lt;br/&gt; Aviso: se você desinstalar o Lithium Pro, perderá acesso às opções Pro."
+    "pro_welcome_message": "Lithium Pro desbloqueia as opções Pro no aplicativo Lithium normal. Você poderá continuar usando Lithium normalmente. Você terá acesso a todas as opções Pro, incluindo as seguintes: &lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Sincronização:&lt;/b&gt; Mantenha seus dados em backup e sincronizados em todos os seus dispositivos usando sua conta do Google Drive. Os livros em si não são atualmente submetidos a backup ou sincronizados.&lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Temas personalizados:&lt;/b&gt; Crie seus próprios temas, ou edite os temas existentes, abrindo as Opções de Visualização durante a leitura de um livro e tocando no ícone de Mais em Tema.&lt;br/&gt;&lt;br/&gt; • &lt;b&gt;Mais cores para destaque&lt;/b&gt; &lt;br/&gt;&lt;br/&gt; Aviso: se você desinstalar o Lithium Pro, perderá acesso às opções Pro.",
+    "categories_edit": "Editar",
+    "pick_color_cancel": "Cancelar",
+    "pick_color_ok": "OK",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "Texto de exemplo",
+    "pick_color_title": "Escolher uma cor",
+    "display_settings_content_invert_images": "Imagens",
+    "display_settings_content_invert_page": "Página"
   },
   "ru": {
     "page_number_label": "%3$d%% гл.  |  %1$d/%2$d %4$d%%",
@@ -198,7 +256,16 @@
     "display_settings_content_invert": "Инвертировать цвета",
     "action_invert_rotation": "Обратить вращение",
     "no_books_series": "Нет книг в серии",
-    "series_title": "Серии"
+    "series_title": "Серии",
+    "categories_edit": "Редактировать",
+    "pick_color_cancel": "Отмена",
+    "pick_color_ok": "ОК",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "Пример текста",
+    "pick_color_title": "Выбрать цвет",
+    "display_settings_content_invert_images": "Изображения",
+    "display_settings_content_invert_page": "Страница"
   },
   "tr": {
     "page_number_label": "%3$d%% bölüm  |  %1$d/%2$d %4$d%%",
@@ -218,6 +285,15 @@
     "display_settings_content_invert": "Renkleri ters çevir",
     "action_invert_rotation": "Döndürmeyi ters çevir",
     "no_books_series": "Seride kitap yok",
-    "series_title": "Seriler"
+    "series_title": "Seriler",
+    "categories_edit": "Düzenle",
+    "pick_color_cancel": "İptal",
+    "pick_color_ok": "Tamam",
+    "pick_color_rgb": "RGB",
+    "pick_color_rgba": "RGBA",
+    "pick_color_sample_text": "Örnek metin",
+    "pick_color_title": "Bir renk seç",
+    "display_settings_content_invert_images": "Resimler",
+    "display_settings_content_invert_page": "Sayfa"
   }
 }

@@ -123,6 +123,7 @@
     <string name="bookmarks_none">尚未新增書籤。</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">展開一半</string>
+    <string name="categories_edit">編輯</string>
     <string name="categories_new">建立分類</string>
     <string name="categories_title">分類</string>
     <string name="character_counter_content_description">已輸入 %1$d 個字元 (上限為 %2$d 個字元)</string>
@@ -165,6 +166,8 @@
     <string name="display_settings_brightness">亮度</string>
     <string name="display_settings_brightness_auto_desc">自動亮度</string>
     <string name="display_settings_content_invert">反轉顏色</string>
+    <string name="display_settings_content_invert_images">圖片</string>
+    <string name="display_settings_content_invert_page">頁面</string>
     <string name="display_settings_fixed_layout_note">這是固定版面頁，多數自訂選項已停用。</string>
     <string name="display_settings_flow">翻頁方式</string>
     <string name="display_settings_flow_auto">自動</string>
@@ -338,6 +341,12 @@
     <string name="permissions_exit">退出</string>
     <string name="permissions_explanation">Lithium 需要儲存空間權限，才能找到書並閱讀。</string>
     <string name="permissions_title">需要儲存空間權限</string>
+    <string name="pick_color_cancel">取消</string>
+    <string name="pick_color_ok">確定</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">範例文字</string>
+    <string name="pick_color_title">選擇顏色</string>
     <string name="pref_app_theme_battery_saver">跟隨省電模式</string>
     <string name="pref_app_theme_dark">深色</string>
     <string name="pref_app_theme_light">淺色</string>
@@ -447,8 +456,6 @@
     <string name="theme_builtin_name_night">夜間</string>
     <string name="theme_builtin_name_night_amoled">深夜</string>
     <string name="theme_builtin_name_sepia">米色</string>
-    <string name="theme_color_dialog_ok">確定</string>
-    <string name="theme_color_dialog_title">選取顏色</string>
     <string name="theme_colors_header">顏色</string>
     <string name="theme_delete_dialog_cancel">取消</string>
     <string name="theme_delete_dialog_message">確定要刪除主題嗎？</string>

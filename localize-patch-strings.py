@@ -4,7 +4,8 @@
 # 只做「引用替換＋新增字串」，不改任何 smali，因此不影響 patch 的逻辑。
 import os, re, sys, json
 
-BASE = os.path.expanduser('~/Downloads/lithium-l10n/build-0.25.2')
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.environ.get('LITHIUM_BUILD_DIR', os.path.join(HERE, 'build-0.26.0.2'))
 RES = os.path.join(BASE, 'app-patched/res')
 
 # key -> (英文原文, [(檔案, 寫死的字串), ...])
@@ -22,8 +23,9 @@ NEW = {
     'pref_progress_badge_title':     ('Show reading progress badge', [('res/xml/preferences.xml', 'Show reading progress badge')]),
     'pref_series_in_drawer_title':   ('Show series in drawer', [('res/xml/preferences.xml', 'Show series in drawer')]),
     'pref_series_metadata_title':    ('Show series metadata', [('res/xml/preferences.xml', 'Show series metadata')]),
-    'display_settings_content_invert': ('Invert', [('res/layout/fragment_display_settings.xml', 'Invert'),
-                                                    ('res/layout-v17/fragment_display_settings.xml', 'Invert')]),
+    'display_settings_content_invert': ('Invert', [('res/layout/fragment_display_settings.xml', 'Invert')]),
+    'display_settings_content_invert_images': ('Images', [('res/layout/fragment_display_settings.xml', 'Images')]),
+    'display_settings_content_invert_page': ('Page', [('res/layout/fragment_display_settings.xml', 'Page')]),
     'action_invert_rotation':        ('Invert Rotation', [('res/menu/reader.xml', 'Invert Rotation')]),
     'no_books_series':               ('No books in series', [('res/layout/empty_series.xml', 'No books in series')]),
     'series_title':                  ('Series', [('res/layout/series_list_header.xml', 'Series')]),
@@ -63,8 +65,8 @@ def rewrite_refs():
             s = open(p, encoding='utf-8').read()
             old = f'"{literal}"'
             new = f'"@string/{key}"'
-            # 只換 android:title=／android:text= 裡正好等於該英文的屬性，避免誤傷
-            pat = re.compile(r'(android:(?:title|text))=' + re.escape(old))
+            # 只換 android:title=／android:text=／android:contentDescription= 裡正好等於該英文的屬性，避免誤傷
+            pat = re.compile(r'(android:(?:title|text|contentDescription))=' + re.escape(old))
             n = len(pat.findall(s))
             if n == 0:
                 print(f'  ！{rel} 中找不到 {key} 的寫死字串 {literal!r}')

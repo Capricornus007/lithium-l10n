@@ -123,6 +123,7 @@ If you press \"Report\" an e-mail will be opened with debug data attached."</str
     <string name="bookmarks_none">No bookmarks added.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Expand halfway</string>
+    <string name="categories_edit">Edit</string>
     <string name="categories_new">Create category</string>
     <string name="categories_title">Categories</string>
     <string name="character_counter_content_description">Characters entered %1$d of %2$d</string>
@@ -165,6 +166,8 @@ If you press \"Report\" an e-mail will be opened with debug data attached."</str
     <string name="display_settings_brightness">Brightness</string>
     <string name="display_settings_brightness_auto_desc">Auto brightness</string>
     <string name="display_settings_content_invert">Invert</string>
+    <string name="display_settings_content_invert_images">Images</string>
+    <string name="display_settings_content_invert_page">Page</string>
     <string name="display_settings_fixed_layout_note">This is a Fixed Layout page. Most customization has been disabled.</string>
     <string name="display_settings_flow">Flow</string>
     <string name="display_settings_flow_auto">Auto</string>
@@ -338,6 +341,12 @@ To resolve this, please open the book you're trying to export from and visit eac
     <string name="permissions_exit">Exit</string>
     <string name="permissions_explanation">Lithium needs storage access to find and read books.</string>
     <string name="permissions_title">Storage permission required</string>
+    <string name="pick_color_cancel">Cancel</string>
+    <string name="pick_color_ok">OK</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Sample text</string>
+    <string name="pick_color_title">Pick a color</string>
     <string name="pref_app_theme_battery_saver">Set by Battery Saver</string>
     <string name="pref_app_theme_dark">Dark</string>
     <string name="pref_app_theme_light">Light</string>
@@ -447,8 +456,6 @@ Space used by this feature counts against your Google Drive storage quota."</str
     <string name="theme_builtin_name_night">Night</string>
     <string name="theme_builtin_name_night_amoled">Midnight</string>
     <string name="theme_builtin_name_sepia">Sepia</string>
-    <string name="theme_color_dialog_ok">OK</string>
-    <string name="theme_color_dialog_title">Pick a color</string>
     <string name="theme_colors_header">Colors</string>
     <string name="theme_delete_dialog_cancel">Cancel</string>
     <string name="theme_delete_dialog_message">Delete theme?</string>

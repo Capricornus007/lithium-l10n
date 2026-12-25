@@ -123,6 +123,7 @@ Zum Senden eines Fehlerberichtes per E-Mail bitte BERICHT drücken."</string>
     <string name="bookmarks_none">Keine Lesezeichen vorhanden.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Zur Hälfte maximieren</string>
+    <string name="categories_edit">Bearbeiten</string>
     <string name="categories_new">Kategorie erstellen</string>
     <string name="categories_title">Kategorien</string>
     <string name="character_counter_content_description">Eingegebene Zeichen: %1$d von %2$d</string>
@@ -165,6 +166,8 @@ Zum Senden eines Fehlerberichtes per E-Mail bitte BERICHT drücken."</string>
     <string name="display_settings_brightness">Helligkeit</string>
     <string name="display_settings_brightness_auto_desc">Automatische Helligkeit</string>
     <string name="display_settings_content_invert">Farben umkehren</string>
+    <string name="display_settings_content_invert_images">Bilder</string>
+    <string name="display_settings_content_invert_page">Seite</string>
     <string name="display_settings_fixed_layout_note">Diese Seite hat ein festes Layout. Die meisten Anpassungen wurden deaktiviert.</string>
     <string name="display_settings_flow">Textfluss</string>
     <string name="display_settings_flow_auto">Auto</string>
@@ -338,6 +341,12 @@ Um dies zu beheben, öffnen Sie bitte das Buch, aus dem Sie exportieren möchten
     <string name="permissions_exit">Beenden</string>
     <string name="permissions_explanation">Lithium benötigt zum Suchen und Lesen von Büchern Zugriff auf den Speicher.</string>
     <string name="permissions_title">Speicherzugriff notwendig</string>
+    <string name="pick_color_cancel">Abbrechen</string>
+    <string name="pick_color_ok">OK</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Beispieltext</string>
+    <string name="pick_color_title">Farbe auswählen</string>
     <string name="pref_app_theme_battery_saver">Von Battery Saver eingestellt</string>
     <string name="pref_app_theme_dark">Dunkel</string>
     <string name="pref_app_theme_light">Hell</string>
@@ -447,8 +456,6 @@ Der von dieser Funktion verwendete Speicher geht zu Lasten Ihres Google-Drive-Sp
     <string name="theme_builtin_name_night">Nacht</string>
     <string name="theme_builtin_name_night_amoled">Mitternacht</string>
     <string name="theme_builtin_name_sepia">Sepia</string>
-    <string name="theme_color_dialog_ok">Ok</string>
-    <string name="theme_color_dialog_title">Farbe auswählen</string>
     <string name="theme_colors_header">Farben</string>
     <string name="theme_delete_dialog_cancel">Abbrechen</string>
     <string name="theme_delete_dialog_message">Theme löschen?</string>

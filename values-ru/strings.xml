@@ -123,6 +123,7 @@
     <string name="bookmarks_none">Нет добавленых закладок.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Развернуть наполовину</string>
+    <string name="categories_edit">Редактировать</string>
     <string name="categories_new">Новая категория</string>
     <string name="categories_title">Категории</string>
     <string name="character_counter_content_description">Введено символов: %1$d из %2$d</string>
@@ -165,6 +166,8 @@
     <string name="display_settings_brightness">Яркость</string>
     <string name="display_settings_brightness_auto_desc">Автоматическая настройка яркости</string>
     <string name="display_settings_content_invert">Инвертировать цвета</string>
+    <string name="display_settings_content_invert_images">Изображения</string>
+    <string name="display_settings_content_invert_page">Страница</string>
     <string name="display_settings_fixed_layout_note">Это страница блокирована. Большинство настроек отключено.</string>
     <string name="display_settings_flow">Просмотр</string>
     <string name="display_settings_flow_auto">Авто</string>
@@ -338,6 +341,12 @@
     <string name="permissions_exit">Выход</string>
     <string name="permissions_explanation">Lithium нужен доступ к файловому хранилищу для поиска и чтения книг.</string>
     <string name="permissions_title">Необходим доступ к файловому хранилищу</string>
+    <string name="pick_color_cancel">Отмена</string>
+    <string name="pick_color_ok">ОК</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Пример текста</string>
+    <string name="pick_color_title">Выбрать цвет</string>
     <string name="pref_app_theme_battery_saver">Установленная Battery Saver</string>
     <string name="pref_app_theme_dark">Темная</string>
     <string name="pref_app_theme_light">Светлая</string>
@@ -447,8 +456,6 @@
     <string name="theme_builtin_name_night">Ночная</string>
     <string name="theme_builtin_name_night_amoled">Полночь</string>
     <string name="theme_builtin_name_sepia">Сепия</string>
-    <string name="theme_color_dialog_ok">Хорошо</string>
-    <string name="theme_color_dialog_title">Выбрать цвет</string>
     <string name="theme_colors_header">Цвета</string>
     <string name="theme_delete_dialog_cancel">Отмена</string>
     <string name="theme_delete_dialog_message">Удалить тему?</string>

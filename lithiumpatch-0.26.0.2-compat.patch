@@ -21,7 +21,7 @@ index fa5815f..d2d3c5d 100644
  		"--ks-pass", "pass:"+*KeystorePassphrase,
  		"--pass-encoding", "utf-8",
 diff --git a/patches/coversize.go b/patches/coversize.go
-index eacaade..db69650 100644
+index eacaade..d652561 100644
 --- a/patches/coversize.go
 +++ b/patches/coversize.go
 @@ -24,8 +24,10 @@ func init() {
@@ -36,6 +36,23 @@ index eacaade..db69650 100644
  				FixIndent("\n"+`
  					invoke-virtual {v2, v3}, Landroid/content/res/Resources;->getDimension(I)F
  				
+@@ -47,12 +49,12 @@ func init() {
+ 				`<androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content"`,
+ 			),
+ 			ReplaceString(
+-				"\n"+`        <FrameLayout android:id="@id/cover_container" android:layout_width="@dimen/bookshelf_cover_width" android:layout_height="@dimen/bookshelf_cover_height">`,
+-				"\n"+`        <com.faultexception.reader.widget.CoverFrameLayout android:id="@id/cover_container" android:layout_width="match_parent" android:layout_height="wrap_content">`,
++				"\n"+`            <FrameLayout android:id="@id/cover_container" android:layout_width="@dimen/bookshelf_cover_width" android:layout_height="@dimen/bookshelf_cover_height">`,
++				"\n"+`            <com.faultexception.reader.widget.CoverFrameLayout android:id="@id/cover_container" android:layout_width="match_parent" android:layout_height="wrap_content">`,
+ 			),
+ 			ReplaceString(
+-				"\n"+`        </FrameLayout>`,
+-				"\n"+`        </com.faultexception.reader.widget.CoverFrameLayout>`,
++				"\n"+`            </FrameLayout>`,
++				"\n"+`            </com.faultexception.reader.widget.CoverFrameLayout>`,
+ 			),
+ 		),
+ 		// frame layout, but setting the height from the width and an aspect ratio
 @@ -104,7 +106,7 @@ func init() {
  		PatchFile("smali/com/faultexception/reader/widget/AutoFitRecyclerView.smali",
  			InMethod("onMeasure(II)V",
@@ -45,6 +62,48 @@ index eacaade..db69650 100644
  					FixIndent("\n"+`
  						:cond_2
  						iget p1, p0, Lcom/faultexception/reader/widget/AutoFitRecyclerView;->mPaddingLeft:I
+diff --git a/patches/disableanimation.go b/patches/disableanimation.go
+index 68cf771..4f61e6e 100644
+--- a/patches/disableanimation.go
++++ b/patches/disableanimation.go
+@@ -91,25 +91,24 @@ func init() {
+ 				// this is a terrible hack, but it works well enough and reduces
+ 				// code duplication
+ 				//
+-				// v3 is the OverScrollView$2 animator listener which does the
+-				// actual page turn in onAnimationEnd, and v0 unused after the
+-				// addListener call (it gets set with the animator)
++				// 0.26.0.2: v2 is the OverScrollView$2 animator listener which
++				// does the actual page turn in onAnimationEnd, v1 is the
++				// ValueAnimator, and v0 is still used after addListener
++				// (iput-boolean v0 ... mTransition), so don't clobber v0.
+ 				MustContain(FixIndent("\n"+`
+-					new-instance v3, Lcom/faultexception/reader/widget/OverScrollView$2;
++					new-instance v2, Lcom/faultexception/reader/widget/OverScrollView$2;
+ 
+-					invoke-direct {v3, p0, v0}, Lcom/faultexception/reader/widget/OverScrollView$2;-><init>(Lcom/faultexception/reader/widget/OverScrollView;I)V
++					invoke-direct {v2, p0, p1}, Lcom/faultexception/reader/widget/OverScrollView$2;-><init>(Lcom/faultexception/reader/widget/OverScrollView;I)V
+ 
+-					invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+-
+-					iget-object v0, p0, Lcom/faultexception/reader/widget/OverScrollView;->mOverScrollPullAnimation:Landroid/animation/ValueAnimator;
++					invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+ 				`)),
+ 				ReplaceStringAppend(
+-					"\n"+`    invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V`,
++					"\n"+`    invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V`,
+ 					FixIndent("\n"+`
+-						iget-boolean v0, p0, Lcom/faultexception/reader/widget/OverScrollView;->mNoPageTurnAnimation:Z
+-						if-eqz v0, :page_turn_animation_ok
+-						const v0, 0x0
+-						invoke-virtual {v3, v0}, Lcom/faultexception/reader/widget/OverScrollView$2;->onAnimationEnd(Landroid/animation/Animator;)V
++						iget-boolean v1, p0, Lcom/faultexception/reader/widget/OverScrollView;->mNoPageTurnAnimation:Z
++						if-eqz v1, :page_turn_animation_ok
++						const/4 v1, 0x0
++						invoke-virtual {v2, v1}, Lcom/faultexception/reader/widget/OverScrollView$2;->onAnimationEnd(Landroid/animation/Animator;)V
+ 						return-void
+ 						:page_turn_animation_ok
+ 					`),
 diff --git a/patches/extrathemes.go b/patches/extrathemes.go
 index f6aad4c..4639692 100644
 --- a/patches/extrathemes.go
@@ -312,14 +371,14 @@ index 036071b..15e0695 100644
  	)
  }
 diff --git a/patches/patchdef/patch.go b/patches/patchdef/patch.go
-index f3a50d3..de86e38 100644
+index f3a50d3..b935a51 100644
 --- a/patches/patchdef/patch.go
 +++ b/patches/patchdef/patch.go
-@@ -245,6 +245,216 @@ func MustContain(s string) StringPatcher {
+@@ -245,6 +245,260 @@ func MustContain(s string) StringPatcher {
  	})
  }
  
-+// ---------- 版本容錯輔助（本輪為讓 patch 同時適用於 Lithium 0.25.0 / 0.25.1 而加）----------
++// ---------- 版本容錯輔助（讓 patch 同時適用於 Lithium 0.25.0 / 0.25.1 / 0.26.0.2）----------
 +//
 +// 上游小版本重新編譯後，smali 會產生兩種「非語意」的漂移：
 +//   1. `.line NN` 行號整體位移（0.25.0 → 0.25.1 幾乎每個檔案都有）；
@@ -328,39 +387,106 @@ index f3a50d3..de86e38 100644
 +// 原本 patch 全部用逐字比對，於是 1 就讓 31 個 patch 中的 7 個失效。
 +// 下面的 helper 只放寬「比對」，不放寬「取代內容」，因此不會無聲地貼錯程式碼。
 +
-+var smaliLineRe = regexp.MustCompile(`\\\.line [0-9]+`)
++var smaliLineRe = regexp.MustCompile(`^[ \t]*\.line [0-9]+[ \t]*\r?$`)
 +
-+// smaliPattern 把一段 smali 文字轉成正規表達式：其中的 `.line NN` 可對應任意行號，
-+// 其餘字元全部原樣比對（暫存器名稱仍然要求一致，避免匹配到錯誤位置）。
-+func smaliPattern(literal string) (*regexp.Regexp, error) {
-+	return regexp.Compile(smaliLineRe.ReplaceAllString(regexp.QuoteMeta(literal), `\.line [0-9]+`))
++// smaliNorm 是移除所有 `.line NN` 除錯行後的 smali 文字，orig 記錄每個位元
++// 在原字串中的位移。上游重新編譯後不只行號會變，`.line` 出現的位置也會變
++// （例如原本在兩條指令之間多插一行 `.line`），所以必須忽略整個 `.line` 行。
++type smaliNorm struct {
++	text string
++	orig []int
 +}
 +
-+// MustContainSmali 只確認 smali 區塊存在（忽略 `.line` 行號），不做任何修改。
++func normalizeSmali(s string) smaliNorm {
++	var b strings.Builder
++	orig := make([]int, 0, len(s)+1)
++	for pos := 0; pos < len(s); {
++		end := len(s)
++		if nl := strings.IndexByte(s[pos:], '\n'); nl >= 0 {
++			end = pos + nl + 1
++		}
++		line := s[pos:end]
++		trimmed := strings.TrimRight(line, "\r\n")
++		if smaliLineRe.MatchString(trimmed) {
++			pos = end
++			continue
++		}
++		b.WriteString(line)
++		for i := pos; i < end; i++ {
++			orig = append(orig, i)
++		}
++		pos = end
++	}
++	orig = append(orig, len(s))
++	return smaliNorm{text: b.String(), orig: orig}
++}
++
++func (n smaliNorm) origOffset(i int) int {
++	if i >= len(n.orig) {
++		return n.orig[len(n.orig)-1]
++	}
++	return n.orig[i]
++}
++
++type smaliMatch struct{ start, end int }
++
++func findSmaliMatches(find, target string) (smaliNorm, []smaliMatch) {
++	nf := normalizeSmali(find)
++	nt := normalizeSmali(target)
++	var matches []smaliMatch
++	if nf.text == "" {
++		return nt, matches
++	}
++	for pos := 0; ; {
++		i := strings.Index(nt.text[pos:], nf.text)
++		if i < 0 {
++			break
++		}
++		start := pos + i
++		matches = append(matches, smaliMatch{start, start + len(nf.text)})
++		pos = start + len(nf.text)
++	}
++	return nt, matches
++}
++
++func spliceSmali(find, target string, f func(matched string) string) (string, bool) {
++	nt, matches := findSmaliMatches(find, target)
++	if len(matches) == 0 {
++		return target, false
++	}
++	var b strings.Builder
++	last := 0
++	for _, m := range matches {
++		os := nt.origOffset(m.start)
++		oe := nt.origOffset(m.end)
++		if os < last {
++			continue
++		}
++		b.WriteString(target[last:os])
++		b.WriteString(f(target[os:oe]))
++		last = oe
++	}
++	b.WriteString(target[last:])
++	return b.String(), true
++}
++
++// MustContainSmali 只確認 smali 區塊存在（忽略所有 `.line` 行），不做任何修改。
 +func MustContainSmali(find string) StringPatcher {
 +	return StringPatcherFunc(func(x string) (string, error) {
-+		re, err := smaliPattern(find)
-+		if err != nil {
-+			return x, fmt.Errorf("invalid smali pattern: %w", err)
-+		}
-+		if !re.MatchString(x) {
-+			return x, fmt.Errorf("could not find smali block (ignoring .line numbers):\n%s", find)
++		_, matches := findSmaliMatches(find, x)
++		if len(matches) == 0 {
++			return x, fmt.Errorf("could not find smali block (ignoring .line lines):\n%s", find)
 +		}
 +		return x + "\n", nil // 與 MustContain 相同的 hack，讓它可以用在 InMethod 裡
 +	})
 +}
 +
-+// ReplaceStringSmali 以「忽略 `.line` 行號」的方式比對 find，並把比對到的整段換成 replace
-+// （等同 ReplaceString 的語意；原本的 `.line` 會一併被換掉，不影響執行）。
++// ReplaceStringSmali 以「忽略 `.line` 行」的方式比對 find，並把比對到的整段換成 replace。
 +func ReplaceStringSmali(find, replace string) StringPatcher {
 +	return StringPatcherFunc(func(x string) (string, error) {
-+		re, err := smaliPattern(find)
-+		if err != nil {
-+			return x, fmt.Errorf("invalid smali pattern: %w", err)
-+		}
-+		out := spliceAll(re, x, func(string) string { return replace })
-+		if out == x {
-+			return x, fmt.Errorf("could not find smali block (ignoring .line numbers):\n%s", find)
++		out, ok := spliceSmali(find, x, func(string) string { return replace })
++		if !ok {
++			return x, fmt.Errorf("could not find smali block (ignoring .line lines):\n%s", find)
 +		}
 +		return out, nil
 +	})
@@ -369,13 +495,9 @@ index f3a50d3..de86e38 100644
 +// ReplaceStringPrependSmali 同 ReplaceStringSmali，但保留比對到的原文、把 replace 加在它前面。
 +func ReplaceStringPrependSmali(find, replace string) StringPatcher {
 +	return StringPatcherFunc(func(x string) (string, error) {
-+		re, err := smaliPattern(find)
-+		if err != nil {
-+			return x, fmt.Errorf("invalid smali pattern: %w", err)
-+		}
-+		out := spliceAll(re, x, func(m string) string { return replace + m })
-+		if out == x {
-+			return x, fmt.Errorf("could not find smali block (ignoring .line numbers):\n%s", find)
++		out, ok := spliceSmali(find, x, func(m string) string { return replace + m })
++		if !ok {
++			return x, fmt.Errorf("could not find smali block (ignoring .line lines):\n%s", find)
 +		}
 +		return out, nil
 +	})
@@ -384,31 +506,12 @@ index f3a50d3..de86e38 100644
 +// ReplaceStringAppendSmali 同 ReplaceStringPrependSmali，但加在比對到的原文後面。
 +func ReplaceStringAppendSmali(find, replace string) StringPatcher {
 +	return StringPatcherFunc(func(x string) (string, error) {
-+		re, err := smaliPattern(find)
-+		if err != nil {
-+			return x, fmt.Errorf("invalid smali pattern: %w", err)
-+		}
-+		out := spliceAll(re, x, func(m string) string { return m + replace })
-+		if out == x {
-+			return x, fmt.Errorf("could not find smali block (ignoring .line numbers):\n%s", find)
++		out, ok := spliceSmali(find, x, func(m string) string { return m + replace })
++		if !ok {
++			return x, fmt.Errorf("could not find smali block (ignoring .line lines):\n%s", find)
 +		}
 +		return out, nil
 +	})
-+}
-+
-+// spliceAll 把 re 在 s 中的每個匹配交辦給 f 產生取代文字（手動拼接，
-+// 不用 ReplaceAllString，避免 smali 內容中的 `$id`、`$ScrollingViewBehavior` 等
-+// 被當成正規表達式群組參照而吃掉字元）。
-+func spliceAll(re *regexp.Regexp, s string, f func(match string) string) string {
-+	var b strings.Builder
-+	last := 0
-+	for _, loc := range re.FindAllStringIndex(s, -1) {
-+		b.WriteString(s[last:loc[0]])
-+		b.WriteString(f(s[loc[0]:loc[1]]))
-+		last = loc[1]
-+	}
-+	b.WriteString(s[last:])
-+	return b.String()
 +}
 +
 +// MustContainRe 用正規表達式確認內容存在（用來比對「暫存器名稱會漂」的指令行）。
@@ -576,3 +679,24 @@ index f354e57..482a812 100644
  					FixIndent("\n"+`
  						const/4 v3, 0x2
  
+diff --git a/patches/seriesmeta.go b/patches/seriesmeta.go
+index a06cc8e..6180dd3 100644
+--- a/patches/seriesmeta.go
++++ b/patches/seriesmeta.go
+@@ -22,12 +22,12 @@ func init() {
+ 		PatchFile("res/layout/books_grid_item.xml",
+ 			// fix empty space with different bg color under books with no series
+ 			ReplaceString(
+-				"\n"+`        <LinearLayout android:orientation="vertical" android:id="@id/footer" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">`,
+-				"\n"+`        <LinearLayout android:orientation="vertical" android:id="@id/footer" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1">`,
++				"\n"+`            <LinearLayout android:orientation="vertical" android:id="@id/footer" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">`,
++				"\n"+`            <LinearLayout android:orientation="vertical" android:id="@id/footer" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1">`,
+ 			),
+ 			ReplaceStringAppend(
+-				"\n"+`            <TextView android:textSize="12.0sp" android:textColor="#fff" android:ellipsize="end" android:id="@id/creator" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="sans-serif" />`,
+-				"\n"+`            <TextView android:textSize="10.0sp" android:textColor="#fff" android:ellipsize="end" android:id="@id/series" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="sans-serif"/>`,
++				"\n"+`                <TextView android:textSize="12.0sp" android:textColor="#fff" android:ellipsize="end" android:id="@id/creator" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="sans-serif" />`,
++				"\n"+`                <TextView android:textSize="10.0sp" android:textColor="#fff" android:ellipsize="end" android:id="@id/series" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="sans-serif"/>`,
+ 			),
+ 		),
+ 		PatchFile("res/layout/books_list_item.xml",

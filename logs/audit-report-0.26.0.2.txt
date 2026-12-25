@@ -1,0 +1,26 @@
+== 各語系條數（strings+plurals+arrays 的 key 數）==
+  zh-rTW    472 + 8 + 2 = 482
+  zh-rHK    472 + 8 + 2 = 482
+  zh-rCN    472 + 8 + 2 = 482
+  de        472 + 8 + 2 = 482
+  es        472 + 8 + 2 = 482
+  pl        472 + 8 + 2 = 482
+  pt-rBR    472 + 8 + 2 = 482
+  ru        472 + 8 + 2 = 482
+  tr        472 + 8 + 2 = 482
+  default   472 + 8 + 5 = 485  （其中 3 個陣列是 entryValues，屬技術值刻意不進 locale 檔）
+
+ERROR 0 件、WARN 21 件
+  [W] zh-rTW: common_google_play_services_enable_title 短文案偏長（17 字）：'啟用 Google Play 服務'
+  [W] zh-rTW: common_google_play_services_install_title 短文案偏長（17 字）：'取得 Google Play 服務'
+  [W] zh-rTW: common_google_play_services_update_title 短文案偏長（17 字）：'更新 Google Play 服務'
+  [W] zh-rTW: pref_library_folder_custom_summary 短文案偏長（17 字）：'僅從指定資料夾（及子資料夾）新增書'
+  [W] zh-rTW: pref_sync_enabled_title 短文案偏長（17 字）：'與 Google Drive 同步'
+  [W] zh-rTW: pref_sync_summary 短文案偏長（112 字）：'"同步功能會使用你的 Google Drive 帳號，在各裝置間備份並同步你的閱讀位置、螢光標記、筆記、書籤和其他資料。\n\n書本身目前不會備份或同步。\n\n此功能佔用的空間會算入你的 Google Drive 儲存空間額度。"'
+  [W] zh-rHK: common_google_play_services_enable_title 短文案偏長（17 字）：'啟用 Google Play 服務'
+  [W] zh-rHK: common_google_play_services_install_title 短文案偏長（17 字）：'取得 Google Play 服務'
+  [W] zh-rHK: common_google_play_services_update_title 短文案偏長（17 字）：'更新 Google Play 服務'
+  [W] zh-rHK: pref_library_folder_custom_summary 短文案偏長（17 字）：'僅從指定資料夾（及子資料夾）新增書'
+  [W] zh-rHK: pref_sync_enabled_title 短文案偏長（17 字）：'與 Google Drive 同步'
+  [W] zh-rHK: pref_sync_summary 短文案偏長（112 字）：'"同步功能會使用你的 Google Drive 帳號，在各裝置間備份並同步你的閱讀位置、螢光標記、筆記、書籤和其他資料。\n\n書本身目前不會備份或同步。\n\n此功能佔用的空間會算入你的 Google Drive 儲存空間額度。"'
+  [W] …（還有 9 條，加 --all 看全部）

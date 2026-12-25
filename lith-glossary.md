@@ -84,9 +84,13 @@
 | yes / no / ok / cancel | 是 / 否 / 確定 / 取消 | |
 | Off / On / Reversed | 關閉 / 開啟 / 反向 | 開關類選項 |
 | Select a Color | 選取顏色 | |
+| Pick a color | 選擇顏色 | |
 | Transparency | 透明度 | |
 | Presets | 預設顏色 | |
 | Range start / Range end | 範圍起點 / 範圍終點 | |
+| Sample text | 範例文字 | |
+| Images / Page | 圖片 / 頁面 | 反轉顏色的兩個按鈕 |
+| RGB / RGBA | RGB / RGBA | 不譯 |
 
 ## 範例
 

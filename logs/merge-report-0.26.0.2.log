@@ -1,0 +1,14 @@
+語系        條數  沿用舊譯  本輪新寫  取上游
+zh-rTW      482       449        33       0
+zh-rHK      482       449        33       0
+zh-rCN      482       449        33       0
+de          482       455        27       0
+es          482       454        28       0
+pl          482       451        31       0
+pt-rBR      482       454        28       0
+ru          482       455        27       0
+tr          482       455        27       0
+
+上游/patch 已移除的 strings（自動跟著刪）：['theme_color_dialog_ok', 'theme_color_dialog_title']
+
+無缺漏。（僅報告）

@@ -88,6 +88,7 @@ bookmark_menu_desc	Actions	操作
 bookmark_menu_remove	Remove	移除
 bookmarks_none	No bookmarks added.	尚未添加书签。
 bottom_sheet_behavior	com.google.android.material.bottomsheet.BottomSheetBehavior	
+categories_edit	Edit	编辑
 categories_new	Create category	创建分类
 categories_title	Categories	分类
 character_counter_pattern	%1$d/%2$d	
@@ -223,6 +224,12 @@ permissions_continue	Continue	继续
 permissions_exit	Exit	退出
 permissions_explanation	Lithium needs storage access to find and read books.	Lithium 需要存储访问权限以查找并读取书籍。
 permissions_title	Storage permission required	需要存储权限
+pick_color_cancel	Cancel	取消
+pick_color_ok	OK	确定
+pick_color_rgb	RGB	RGB
+pick_color_rgba	RGBA	RGBA
+pick_color_sample_text	Sample text	示例文本
+pick_color_title	Pick a color	选择颜色
 pref_app_theme_battery_saver	Set by Battery Saver	跟随省电模式设置
 pref_app_theme_dark	Dark	暗色
 pref_app_theme_light	Light	亮色

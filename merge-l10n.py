@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# 上游 0.25.1 + lithiumpatch 的字串資源，與既有翻譯（上一版交付的 0.25.0 全語系成果）逐 key 合併。
+# 上游 0.26.0.2 + lithiumpatch 的字串資源，與既有翻譯（上一版 0.25.2 build 107 全語系成果）逐 key 合併。
 #
 # 取用順序（每個 key）：
-#   1. OVERRIDES（translations-0.25.2.json：這輪新寫／改寫的譯文，含 lithiumpatch 新增的介面字串）
+#   1. OVERRIDES（translations-0.26.0.2.json：這輪新寫／改寫的譯文，含 lithiumpatch 新增的介面字串）
 #   2. 上一版已交付的譯文——但只有在「英文原文沒有變動」時才沿用（變動的要重翻）
-#   3. 上游 0.25.1 該語系自己帶的譯文
+#   3. 上游 0.26.0.2 該語系自己帶的譯文
 #   4. 以上都沒有 → 列入缺漏清單並讓腳本失败（規則 33：不留餘地，不准默默退回英文）
 #
 # 上游已刪除的 key 不會出現在輸出裡（因為輸出是以新的英文 key 集合為準）→ 自動跟著刪。
@@ -14,14 +14,14 @@
 #   python3 merge-l10n.py --write      寫入 app-patched/res/values-<語系>/
 import os, re, sys, json, xml.etree.ElementTree as ET
 
-BASE = os.path.expanduser('~/Downloads/lithium-l10n/build-0.25.2')
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.environ.get('LITHIUM_BUILD_DIR', os.path.join(HERE, 'build-0.26.0.2'))
 NEWDIR = os.path.join(BASE, 'app-patched/res')
-PREVDIR = os.path.join(BASE, 'prev-102/res')
-# 上游 0.25.1（已打 lithiumpatch）的**乾淨**資源快照：apktool d -s -o upstream-res patched-106.apk
-# 2026-10-23 修正：原本 ups 直接讀 NEWDIR/values-<語系>，而 NEWDIR 同時是輸出目錄——
-# 重跑時會把「上一次的成品」當上游來源，缺漏檢查就此失效（假綠燈）。
+# 上一版成品（0.25.2 build 107）的資源快照：prev-107/res/values 與 values-<語系>。
+PREVDIR = os.path.join(BASE, 'prev-107/res')
+# 上游 0.26.0.2（尚未打 lithiumpatch）的**乾淨**資源快照，避免重跑時把上次成品當上游來源。
 UPSDIR = os.path.join(BASE, 'upstream-res/res')
-TABLE = os.path.join(BASE, 'translations-0.25.2.json')
+TABLE = os.path.join(BASE, 'translations-0.26.0.2.json')
 LOCALES = ['zh-rTW', 'zh-rHK', 'zh-rCN', 'de', 'es', 'pl', 'pt-rBR', 'ru', 'tr']
 # 只當值用、翻了會壞設定的技術性陣列（同時是 MultiSelectListPreference 的 entryValues）
 NO_TRANSLATE_ARRAYS = {'dict_names', 'pref_screen_rotation_values', 'pref_volume_pagination_values'}
@@ -94,7 +94,11 @@ def esc(s, en_raw=None):
     # 單引號仍要用反斜線跳脫（未跳脫的 ' 會造成 aapt 編譯錯誤）。
     if en_raw is not None:
         s = align_markup(s, en_raw)
-    return normalize(s).replace("'", "\\'")
+    s = normalize(s)
+    # 舊成品／上游資源可能已經含 Android 的 \' 跳脫，先去掉反斜線再統一跳脫一次，
+    # 否則重跑會變成 \\'（實機會多出一個反斜線）。
+    s = re.sub(r"\\+'", "'", s)
+    return s.replace("'", "\\'")
 
 
 def dump(resdir, data, ref):

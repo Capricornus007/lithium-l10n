@@ -123,6 +123,7 @@ Se você apertar \"Reportar\" um e-mail será aberto com dados do erro anexados.
     <string name="bookmarks_none">Nenhum marcador adicionado.</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
     <string name="bottomsheet_action_expand_halfway">Expandir até a metade</string>
+    <string name="categories_edit">Editar</string>
     <string name="categories_new">Criar categoria</string>
     <string name="categories_title">Categorias</string>
     <string name="character_counter_content_description">Caracteres inseridos: %1$d de %2$d</string>
@@ -165,6 +166,8 @@ Se você apertar \"Reportar\" um e-mail será aberto com dados do erro anexados.
     <string name="display_settings_brightness">Brilho</string>
     <string name="display_settings_brightness_auto_desc">Brilho automático</string>
     <string name="display_settings_content_invert">Inverter cores</string>
+    <string name="display_settings_content_invert_images">Imagens</string>
+    <string name="display_settings_content_invert_page">Página</string>
     <string name="display_settings_fixed_layout_note">Este livro possui Layout Fixo de página. A maioria das customizações foram desativadas.</string>
     <string name="display_settings_flow">Fluxo</string>
     <string name="display_settings_flow_auto">Automático</string>
@@ -338,6 +341,12 @@ Para resolver isso, abra o livro que você está tentando exportar e verifique c
     <string name="permissions_exit">Sair</string>
     <string name="permissions_explanation">Lithium precisa de acesso ao armazenamento para buscar e ler livros.</string>
     <string name="permissions_title">Permissão para acessar o armazenamento necessária</string>
+    <string name="pick_color_cancel">Cancelar</string>
+    <string name="pick_color_ok">OK</string>
+    <string name="pick_color_rgb">RGB</string>
+    <string name="pick_color_rgba">RGBA</string>
+    <string name="pick_color_sample_text">Texto de exemplo</string>
+    <string name="pick_color_title">Escolher uma cor</string>
     <string name="pref_app_theme_battery_saver">Definido pelo Gerenciador de Bateria</string>
     <string name="pref_app_theme_dark">Escuro</string>
     <string name="pref_app_theme_light">Claro</string>
@@ -447,8 +456,6 @@ O espaço usado por esse recurso conta contra sua cota de armazenamento do Googl
     <string name="theme_builtin_name_night">Noite</string>
     <string name="theme_builtin_name_night_amoled">Noturno</string>
     <string name="theme_builtin_name_sepia">Sépia</string>
-    <string name="theme_color_dialog_ok">OK</string>
-    <string name="theme_color_dialog_title">Escolha uma cor</string>
     <string name="theme_colors_header">Cores</string>
     <string name="theme_delete_dialog_cancel">Cancelar</string>
     <string name="theme_delete_dialog_message">Deletar tema?</string>

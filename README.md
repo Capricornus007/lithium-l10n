@@ -1,215 +1,204 @@
-# Lithium 繁中／簡中補齊 — 交付說明（2026-10-23，第 3 版）
+# Lithium 0.26.0.2 繁中／全語系本地化與 lithiumpatch 相容修正
 
-> 第 3 版＝上游 `0.25.1(106)` 更新 + `pgaskin/lithiumpatch` 補丁 + 全語系翻譯對齊，
-> 版本號升 **0.25.2 / versionCode 107**，同一把金鑰重簽（v1+v2+v3）。
-> 第 2 版（0.25.0 / build 102）的內容保留在本檔下方「歷史」節。
+> 上游：`Lithium_0.26.0.2_111_a558be.apk`（8,172,574 bytes，
+> SHA-256 `a558be3e3321485838b148bf92b32716cbdb78dc0879f27940c156fe5ca745d1`，
+> package `com.faultexception.reader`，versionName `0.26.0.2`，versionCode `111`，
+> minSdk 16、targetSdk 36、compileSdk 36，上游簽章 `CN=FE`，
+> 憑證 SHA-256 `45 8E 69 35 52 3B 44 DA 98 9D 36 FF DF 88 E0 96 C1 03 65 BA A4 47 5E F1 A4 EF E7 7E 62 44 3B 2B`）。
+> 本倉庫已更新為 **0.26.0.2（build 111）** 的 lithiumpatch 相容補丁與 9 語系翻譯。
 
-## 成品（第 3 版）
-- APK：`~/Downloads/Lithium-Pro-v0.25.2_build_107-zhTW補齊-lithiumpatch-重簽名.apk`
-  - 位元組數 **28,291,261**（27 MB；比 102 版大很多是因為 lithiumpatch 塞進了字典與字型資產）
-  - MD5 **`0445ce889ac87bce9c26acf61d5cf533`**
-  - 已用 kdeconnect 寄到 RMX3366（裝置 id `3542135c9e7e4ed4832881805487071c`，
-    命令 `kdeconnect-cli -d <id> --share <apk>`；注意本機 kdeconnect 26.08.2 的選項叫
-    `--share`，**沒有** `--send-file`）
-  - `package name='com.faultexception.reader' versionCode='107' versionName='0.25.2'`
-  - minSdk 26／targetSdk 35（lithiumpatch 的 `minsdk` 補丁把 16 抬到 26）
-  - 金鑰：`~/.android/lithium-l10n.keystore`，alias `lithium-l10n`
-    （金鑰密碼**不入倉**：存在本地未追蹤的 `KEYSTORE-PASS.local`，內容為單一行純文字；
-    下面所有命令以 `$LITH_KS_PASS` 代表它，用法 `export LITH_KS_PASS="$(cat KEYSTORE-PASS.local)"`。
-    本倉是公開倉，憑證密碼跟著譯文一起放上去沒有意義、只會多一個洩漏面。）
-    - 憑證 SHA-256 `8D:D7:29:E1:42:CA:12:E1:61:50:82:70:8B:0B:C1:86:38:2B:8E:3D:B9:5C:8B:30:49:2B:4F:C2:0A:87:50:ED`
-      —— 與第 2 版（build 102）**完全相同**，所以从 102 可以直接覆蓋安裝、資料不丟。
+## 目前狀態與阻塞
 
-## 這個倉庫放了什麼／本地多出來的是什麼
-倉庫只放**可編輯的工作成果**（腳本、補丁、譯文、詞彙表、對照表、審計與建置日誌）；
-862 MB 的 `build-0.25.2/`（apktool 解包樹、上游與產出 APK、lithiumpatch 的 git clone）
-是可重現的中間產物，**一律 `.gitignore` 排除**，交付完就在本地清掉。
+- `lithiumpatch-0.26.0.2-compat.patch` 可乾淨套用到 `pgaskin/lithiumpatch` HEAD `c31bd53a70eed064fdd837aa1cba1e9635d5bc95`，
+  在 0.26.0.2 上 **31/31 個補丁全部成功**，並完成 apktool 重編譯、zipalign、簽名（驗證用）。
+- 9 語系（zh-rTW、zh-rHK、zh-rCN、de、es、pl、pt-rBR、ru、tr）翻譯已合併完成：
+  各語系 `472` 條 strings + `8` 條 plurals + `2` 條 arrays = **482** 條；
+  `audit.py` 結果 **ERROR 0 件、WARN 21 件**。
+- **尚未產出與上一版同簽章的最終 l10n APK**：本環境找不到
+  `~/.android/lithium-l10n.keystore`（alias `lithium-l10n`，憑證 SHA-256
+  `8D:D7:29:E1:42:CA:12:E1:61:50:82:70:8B:0B:C1:86:38:2B:8E:3D:B9:5C:8B:30:49:2B:4F:C2:0A:87:50:ED`）
+  與 `KEYSTORE-PASS.local`。目前唯一的驗證 APK 是用 lithiumpatch 內建的 `default.jks` 簽的，
+  **不是** l10n 交付簽章，因此也沒有建立新的 GitHub Release 資產。
+
+## 這個倉庫放了什麼
 
 | 進倉 | 內容 |
 |---|---|
 | `README.md` | 本檔 |
-| `merge-l10n.py` `audit.py` `localize-patch-strings.py` | 合併／審計／補丁字串資源化三個工具 |
-| `translations-0.25.2.json` | 本輪新寫與改寫的譯文表（9 語系，186 條 override） |
-| `values-default/` + 9 個 `values-<語系>/` | 最終成品資源檔（各 `strings.xml`、`plurals.xml`、`arrays.xml`；475 條／default 478） |
-| `app_strings.tsv` `other-locales-fill.tsv` | 英文原文＋原簡中對照表（343 條）、其他 6 語系補齊來源表 |
+| `merge-l10n.py` `audit.py` `localize-patch-strings.py` | 合併／審計／補丁字串資源化三個工具（已改為 0.26.0.2 路徑） |
+| `translations-0.26.0.2.json` | 本輪新寫與改寫的譯文表（9 語系，含 0.26.0.2 新增的 7 條上游字串與新增的 2 條 patch contentDescription） |
+| `values-default/` + 9 個 `values-<語系>/` | 最終成品資源檔（各 `strings.xml`、`plurals.xml`、`arrays.xml`；各語系 482 條／default 485） |
+| `app_strings.tsv` `other-locales-fill.tsv` | 英文原文＋原簡中對照表（350 條，含 0.26.0.2 新增 7 條）、其他 6 語系補齊來源表 |
 | `lith-glossary.md` | 術語表與硬規則 |
-| `lithiumpatch-0.25.1-compat.patch` | lithiumpatch 相容 0.25.1 的完整改動（10 檔 +325/−82） |
-| `lithiumpatch-cmd-patchdir.go.txt` `lithiumpatch-cmd-scanline.py.txt` | 本輪自寫的 lithiumpatch 輔助工具原始碼（`.txt` 結尾是刻意不讓它被 `go build .` 捲進去） |
-| `patch-strings.json` | lithiumpatch 硬編碼字串清單（`audit.py` 判定 app 字串要用） |
-| `logs/` | 實測證據：`audit-report-0.25.2.txt`（ERROR 0／WARN 21 全文）、`run1–4.log`（30 補丁逐步）、`build-107*.log`、`apktool-*.log`、`patch-diff-106.diff`（補丁套到 app 的實際 smali／資源差異）、`lithiumpatch-meta.json` |
-| **不進倉** | `build-0.25.2/`（含 `app-patched/` `prev-102/` `ref-102/` `app-106/` `upstream-res/` `lithiumpatch/` 解包樹與 `*.apk`）、`KEYSTORE-PASS.local` |
+| `lithiumpatch-0.26.0.2-compat.patch` | lithiumpatch 相容 0.26.0.2 的完整改動（12 檔，12 files changed, 389 insertions(+), 103 deletions(-)） |
+| `lithiumpatch-cmd-patchdir.go.txt` `lithiumpatch-cmd-scanline.py.txt` | 先前自寫的 lithiumpatch 輔助工具原始碼 |
+| `patch-strings.json` | lithiumpatch 硬編碼字串清單（19 條；`audit.py` 判定 app 字串要用） |
+| `logs/` | 實測證據：0.26.0.2 的 `audit-report-0.26.0.2.txt`、`localize-patch-strings-0.26.0.2.log`、`merge-report-0.26.0.2.log`、`merge-write-0.26.0.2.log`、`lithiumpatch-run-0.26.0.2.log`（31 補丁全程）、`apktool-app-patched-0.26.0.2.log`、`patch-diff-0.26.0.2.diff`、`verify-patched-defaultkey-0.26.0.2.log`，以及上一版 0.25.2 的歷史日誌 |
+| **不進倉** | `build-0.26.0.2/`（可重現的中間解包樹與 `app-patched/res` 等）、`KEYSTORE-PASS.local`、上游與產出 APK |
 
-APK 本體走 **GitHub Release 資產**（不進 git 歷史）：
-`https://github.com/Capricornus007/lithium-l10n/releases/tag/v0.25.2-build107`
-→ 資產檔名 `Lithium-Pro-v0.25.2_build_107-zhTW-lithiumpatch-resigned.apk`
-（顯示標籤「Lithium Pro 0.25.2 build 107（繁中補齊 + lithiumpatch + 重簽名）」；
-**GitHub 會把資產檔名裡的非 ASCII 字元洗掉**，所以檔名用純半形，中文只放標籤；
-本地對應檔名仍是 `~/Downloads/Lithium-Pro-v0.25.2_build_107-zhTW補齊-lithiumpatch-重簽名.apk`）
-- 28,291,261 bytes｜MD5 `0445ce889ac87bce9c26acf61d5cf533`｜SHA-256 `a108839e8594d1fc641fa1ccf68ac6093c7f1b58dd2b550e49d46b3694649d67`
-- 已實測把資產**從 GitHub 下載回來**比對：MD5／SHA-256 與本地交付檔逐字相同，
-  且 `apksigner verify -v --min-sdk-version 21` 對下載件一樣回 v1／v2／v3 全 true（驗的是產物，不是配置）。
-取回命令：
+## lithiumpatch 與 0.26.0.2 的相容性
+
+上游 `lithiumpatch` 固定在 `c31bd53`，本補丁修改 12 個檔案：
+
+- `patches/patchdef/patch.go`
+  - 新增 smali 正規化比對：`normalizeSmali()` 會移除所有 `.line NN` 除錯行，
+    保留原始位移映射，`MustContainSmali`、`ReplaceStringSmali`、
+    `ReplaceStringPrependSmali`、`ReplaceStringAppendSmali` 都改用它；
+    **只放寬比對、不放寬取代內容**，找不到仍然明確報錯。
+  - 保留/提供 `MustContainRe`、`ReplaceStringRePrepend`、`PatchInnerClass`
+    等動態定位匿名內部類別與合成取用器的 helper。
+- `patches/coversize.go`、`patches/seriesmeta.go`
+  - 0.26.0.2 的 `res/layout/books_grid_item.xml` 巢狀深度改變（8 空格 → 12 空格／
+    12 空格 → 16 空格），更新對應縮排與比對字串。
+- `patches/disableanimation.go`
+  - 0.26.0.2 的 `OverScrollView.doOverScroll(I)V` 暫存器配置改變：
+    `v2` 是 `OverScrollView$2` listener、`v1` 是 `ValueAnimator`，
+    `v0` 在 `addListener` 之後仍被 `iput-boolean` 使用，因此插入的程式碼改用 `v1`，不覆蓋 `v0`。
+- `patches/invertcontent.go`、`patches/hyphenation.go`、`patches/fullbleed.go`、
+  `patches/moretoolbaractions.go`、`patches/extrathemes.go`、`patches/pseudomat3.go`、
+  `patches/seriesdrawer.go`、`main.go`
+  - 沿用前一版「以 regex／捕獲群追蹤寄存器與類別編號」的容錯改動；`main.go`
+    的 apksigner 參數維持 `--min-sdk-version 21 --max-sdk-version 10000` 與 v1+v2+v3 簽章。
+
+清理重建流程（與上一版相同）：
+`0.26.0.2 上游 APK` →（lithiumpatch 31 補丁，輸出 `Lithium-patched-0.26.0.2.apk`）
+→ `apktool d` 得到 `app-patched/res` → `localize-patch-strings.py`
+→ `merge-l10n.py --write` → `audit.py` → `apktool b` → `zipalign` → `apksigner`。
+
+## 翻譯合併與差異
+
+- 上游 0.26.0.2 與 0.25.2 的預設英文字串差異：
+  - 新增 7 條：`categories_edit`、`pick_color_cancel`、`pick_color_ok`、`pick_color_rgb`、
+    `pick_color_rgba`、`pick_color_sample_text`、`pick_color_title`；
+  - 移除 2 條：`theme_color_dialog_ok`、`theme_color_dialog_title`；
+  - 變更 1 條：`page_number_label`（上游改為 `%1$d/%2$d`，lithiumpatch 的 percentage 補丁仍改回
+    `%3$d%% chapter  |  %1$d/%2$d %4$d%%`）；
+  - plurals 8 組不變；arrays 上游 4 組，lithiumpatch 新增 `dict_names` 技術陣列。
+- lithiumpatch 寫死在 XML 的英文介面字串共 **19 條**已轉成 `@string` 資源
+  （0.26.0.2 比前一版多出 `display_settings_content_invert_images` 與
+  `display_settings_content_invert_page` 兩個 contentDescription）：
+  `localize-patch-strings.py` 新增 19 個 key 並改寫 `res/xml/preferences.xml`、
+  `res/layout/fragment_display_settings.xml`、`res/menu/reader.xml`、
+  `res/layout/empty_series.xml`、`res/layout/series_list_header.xml` 的引用。
+- 合併來源優先序（`merge-l10n.py`）：
+  1. `translations-0.26.0.2.json` 的 override；
+  2. 上一版 0.25.2 成品（`prev-107/res`）——只在英文原文未變時沿用；
+  3. 上游 0.26.0.2 該語系自帶的翻譯（`upstream-res/res`）；
+  4. 以上皆無 → 報缺漏並失敗。
+- `audit.py`：
+  ```
+  == 各語系條數（strings+plurals+arrays 的 key 數）==
+    zh-rTW    472 + 8 + 2 = 482
+    zh-rHK    472 + 8 + 2 = 482
+    zh-rCN    472 + 8 + 2 = 482
+    de        472 + 8 + 2 = 482
+    es        472 + 8 + 2 = 482
+    pl        472 + 8 + 2 = 482
+    pt-rBR    472 + 8 + 2 = 482
+    ru        472 + 8 + 2 = 482
+    tr        472 + 8 + 2 = 482
+    default   472 + 8 + 5 = 485  （其中 3 個陣列是 entryValues，屬技術值刻意不進 locale 檔）
+
+  ERROR 0 件、WARN 21 件
+  ```
+  WARN 21 條全部是上一版即存在的「短文案偏長」與「原文引號內有空白」人工判斷項。
+- `NO_TRANSLATE_ARRAYS` 仍為 `dict_names`、`pref_screen_rotation_values`、
+  `pref_volume_pagination_values`。
+
+## 驗證輸出（實測產物）
+
+```
+$ python3 merge-l10n.py --report
+語系        條數  沿用舊譯  本輪新寫  取上游
+zh-rTW      482       449        33       0
+zh-rHK      482       449        33       0
+zh-rCN      482       449        33       0
+de          482       455        27       0
+es          482       454        28       0
+pl          482       451        31       0
+pt-rBR      482       454        28       0
+ru          482       455        27       0
+tr          482       455        27       0
+
+上游/patch 已移除的 strings（自動跟著刪）：['theme_color_dialog_ok', 'theme_color_dialog_title']
+
+無缺漏。
+```
+- 清潔重建的 lithiumpatch 執行結果：`31/31` 個補丁成功，產出
+  `/work/Lithium-patched-0.26.0.2.apk`（28,276,692 bytes，驗證用 `default.jks`）。
+- 驗證用 APK（**不是** l10n 最終簽章）：
+  ```
+  $ apksigner verify -v --min-sdk-version 21 <apk>
+  Verifies
+  Verified using v1 scheme (JAR signing): true
+  Verified using v2 scheme (APK Signature Scheme v2): true
+  Verified using v3 scheme (APK Signature Scheme v3): true
+  Verification successful (zipalign -c 4)
+  ```
+  完整輸出見 `logs/verify-patched-defaultkey-0.26.0.2.log`。
+- 以本倉庫的 9 語系資源實際重新編譯的驗證 APK（`Lithium-l10n-test-0.26.0.2.apk`，
+  28,312,732 bytes，SHA-256 `4252c9a368947bf6856aebd5774f615004a72a653a5e20b05a7bf7341f1ee92a`，
+  同樣以 `default.jks` 簽名）：
+  ```
+  $ apksigner verify -v --min-sdk-version 21 <apk>
+  Verifies
+  Verified using v1 scheme (JAR signing): true
+  Verified using v2 scheme (APK Signature Scheme v2): true
+  Verified using v3 scheme (APK Signature Scheme v3): true
+  $ zipalign -c 4 <apk>
+  Verification successful
+  ```
+  androguard 讀取編譯後 `resources.arsc`：package `com.faultexception.reader`、
+  versionName `0.26.0.2`、versionCode `111`、minSdk 26、targetSdk 36；
+  9 個語系（zh-rTW／zh-rHK／zh-rCN／de／es／pl／pt-rBR／ru／tr）各 472 條 string，
+  例如 zh-rTW：`categories_edit=編輯`、`pick_color_ok=確定`、`pick_color_title=選擇顏色`、
+  `display_settings_content_invert_images=圖片`、`display_settings_content_invert_page=頁面`、
+  `pref_no_page_animation_title=停用翻頁動畫`、`series_title=系列`。
+  日誌見 `logs/build-l10n-test-0.26.0.2.log`、
+  `logs/verify-l10n-test-defaultkey-0.26.0.2.log`。
+
+## 重跑步驟
+
 ```sh
-gh release download v0.25.2-build107 --repo Capricornus007/lithium-l10n --clobber
-```
+# 0) 準備 build-0.26.0.2/：
+#    app-patched/res  = apktool d 0.26.0.2 上游 APK 後套用 lithiumpatch 的完整解包樹
+#    upstream-res/res  = 未打補丁的 0.26.0.2 上游資源（apktool d -s）
+#    prev-107/res       = 上一版 0.25.2 build 107 的 values-default 與 values-<語系>
 
-**新克隆重跑前要做的起手式**（腳本寫死讀 `build-0.25.2/` 下的工作檔）：
-```sh
-git clone git@github.com:Capricornus007/lithium-l10n.git && cd lithium-l10n
-mkdir -p build-0.25.2
-cp audit.py merge-l10n.py localize-patch-strings.py translations-0.25.2.json patch-strings.json build-0.25.2/
-git clone https://github.com/pgaskin/lithiumpatch build-0.25.2/lithiumpatch   # HEAD c31bd53
-cd build-0.25.2/lithiumpatch && git apply ../../../lithiumpatch-0.25.1-compat.patch
-# 上游 APK 需自行取得（apkmirror 的 com.faultexception.reader 0.25.1 build 106），
-# 放到 build-0.25.2/upstream-106.apk，再照下方「重跑步驟」走。
-```
-
-## 驗證輸出（全部是「產物」實測，不是配置）
-```
-$ apksigner verify -v --min-sdk-version 21 <apk>
-Verifies
-Verified using v1 scheme (JAR signing): true
-Verified using v2 scheme (APK Signature Scheme v2): true
-Verified using v3 scheme (APK Signature Scheme v3): true
-```
-（`--min-sdk-version 21` 不能省：本包 minSdk=26，省略時 apksigner 會跳過 v1 檢查、
-直接把好包報成 `v1: false`。）
-```
-$ zipalign -c 4 <apk>            → OK（回傳碼 0）
-$ aapt2 dump resources <apk> 各語系實數（string+plurals+array，逐語系完全對齊）
-  zh-rTW 475｜zh-rHK 475｜zh-rCN 475｜de 475｜es 475｜pl 475｜pt-rBR 475｜ru 475｜tr 475
-  （各為 string 465 + plurals 8 + array 2；default 另含 3 個 entryValues 技術陣列＝478）
-$ keytool -printcert -jarfile <apk> → CN=Lithium l10n (local rebuild), OU=home, O=avatar, C=TW
-```
-`audit.py` 最終結果：**ERROR 0 件、WARN 21 件**（21 條全是「短文案偏長」與
-「原文引號內有真空白」類的人工判斷項，詳見下方第 3 版審計節）。
-
-## lithiumpatch 與 0.25.1 的相容性（改了什麼）
-倉庫：`~/Downloads/lithium-l10n/build-0.25.2/lithiumpatch/`（`git clone pgaskin/lithiumpatch`，
-HEAD `c31bd53`）。沒有頂層 Makefile，建置 `go build .`（root 的 `main.go`；
-`cmd/` 是本轮自寫的輔助工具，不是建置目標）。
-完整差異存檔：`~/Downloads/lithium-l10n/lithiumpatch-0.25.1-compat.patch`（10 檔、+325/−82）。
-
-0.25.1 重新編譯後 smali 有三種「非語意漂移」，讓 30 個補丁裡的 7 個原樣失效（逐字比對找不到就整組 aborted）：
-`.line` 行號位移、d8 暫存器配置改變（v0→v2、v3/v5→v2/v4）、匿名內部類別編號改變
-（`ReaderActivity$7`→`$8`）與合成取用器改變（`access$1000`→`access$1100`）。
-
-| 檔案 | 位置 | 改動 |
-|---|---|---|
-| `patches/patchdef/patch.go` | 第 248 行起新增 210 行 | 加容錯 helper：`smaliPattern`（`.line NN` 放成萬用）、`MustContainSmali`、`ReplaceStringSmali`、`ReplaceStringPrependSmali`、`ReplaceStringAppendSmali`、`MustContainRe`、`ReplaceStringRePrepend`、`ReplaceStringReLiteral`、`spliceAll`（手動拼接，避免 smali 內容的 `$id`／`$ScrollingViewBehavior` 被當成正規群組參照吃掉）、`PatchInnerClass`（動態定位匿名內部類別與合成取用器）。**只放寬「比對」，不放寬「取代內容」**；找不到就老實報錯，不會默默插錯碼 |
-| `patches/invertcontent.go` | 第 7、322–330、351–364、451–463 行 | 改用 `PatchInnerClass`＋`MustContainRe`（$7→$8、access$1000→$1100 不再寫死）；插入的 smali 模板從 raw 反引號字串改成直譯字串——raw 字串裡的 `\n` 是「反斜線+n」兩個字元，會讓 smali 組譯器報 `Error for input '\'：Invalid text`（實測踩過兩次：`ReaderActivity$8.smali[286,70] Invalid text`、`HtmlContentWebView.smali[1910,53]`）；暫存器改用捕获群跟隨原文 |
-| `patches/hyphenation.go` | 第 7、146–158 行 | 同上：`ReplaceStringRePrepend`＋捕获群（v3/v5→v2/v4），不再寫死暫存器名（寫死會蓋掉別人正在用的值） |
-| `patches/fullbleed.go` | 第 7–11、24–32 行 | `MustContainRe` 匹配 `const/4 v[0-9]+, 0x1` 與 desugar 產出的 `LogTime$$ExternalSyntheticApiModelOutline[0-9]+`（類別序號與暫存器都會漂移） |
-| `patches/moretoolbaractions.go` | 第 7–18、26–33 行 | 上游 0.25.1 自己已把「搜尋」改成 `showAsAction="always"`，原 patch 整段失效；改成 `(?:ifRoom|always)` 兩種來源值一律換成 `always`（0.25.0／0.25.1 都正確、可重跑） |
-| `patches/coversize.go` | 第 27–30、109 行 | `MustContain`→`MustContainSmali`（`.line` 168→169） |
-| `patches/extrathemes.go` | 第 49 行 | `ReplaceString`→`ReplaceStringSmali` |
-| `patches/pseudomat3.go` | 第 70、82、112 行 | 同上（`.line` 漂移） |
-| `patches/seriesdrawer.go` | 第 610 行 | `ReplaceStringPrepend`→`ReplaceStringPrependSmali` |
-| `main.go` | 第 217–227 行 | 簽名從固定 `--min-sdk-version 26` 改成 `--min-sdk-version 21 --max-sdk-version 10000 --v1/v2/v3-signing-enabled true`（AI_RULES 規則 71：自家公開發布包一律 v1+v2+v3；原本的 26 讓 apksigner **不產生** v1 簽章） |
-
-30 個補丁全跑成功（`build-0.25.2/run4.log`），產出 `patched-106.apk`；
-之後才做翻譯合併與 107 版重建，順序是
-`upstream-106.apk` →（lithiumpatch 30 補丁）→ `patched-106.apk` →（apktool 解包 `app-patched/`
-→ `localize-patch-strings.py` 把補丁硬編碼的英文介面字串轉成 `@string` 資源
-→ `merge-l10n.py` 合併全語系翻譯）→ `apktool b` → `zipalign` → `apksigner`。
-
-## 本轮修掉的翻譯層缺陷（第 3 版重點）
-接手時盤上已經有「合併＋簽名完成」的成品，但檢查後發現 4 類真問題，全部修完才重建重簽：
-
-1. **雙層跳脫（最嚴重）**：`merge-l10n.py` 的 `esc()` 對「已經是 XML 原始形態」的值又逃一次
-   `&`→`&amp;`，於是 `&lt;b&gt;` 變成 `&amp;lt;b&amp;gt;`。Android 取到的值就成了字面
-   `&lt;b&gt;`，app 跑 `Html.fromHtml` 後畫面直接顯示 `<b>` 這幾個字（`pro_welcome_message`、
-   `book_not_found_error_message`、`theme_preview_text` 全中，9 個語系各 3 條）。
-   修法：`esc()` 不再逃 `&`/`<`（只逃單引號），另加 `normalize()` 把多逃的那一層壓回去。
-2. **真標籤 vs 實體被混用**：英文原文一律用「實體」`&lt;b&gt;`（值就是含 `<b>` 字元的純字串，
-   給 fromHtml 用）；上游若干語系的 Crowdin 譯文卻是「真標籤」`<b>`——兩者在 Android 語意不同
-   （真標籤會讓 `getString` 回 Spanned，app 再跑 fromHtml 時標籤文字已經消失，粗體就掉了）。
-   修法：新增 `align_markup()`，**以英文原文的形態為準**逐條對齊。
-3. **分段換行被壓平**：英文有 6 條用引號包住、內部含真實換行的多段文字（錯誤訊息、同步摘要），
-   繁中／簡中把它們壓成一整句，段落感整個不見。修法：`translations-0.25.2.json` 加 16 條
-   override 補回 `\n\n`（zh-rTW 5、zh-rHK 5、zh-rCN 6）。
-4. **上游 pl／pt-rBR 自己寫壞**：`pro_welcome_message` 的 pl 少了一組 `<br/><br/>`、
-   pt-rBR 的標記被寫破成 `&lt;br/&lt;br/&gt;`、pl 有 `Synchronizacja::` 雙冒號、
-   pt-rBR 句號後缺空格、pt-rBR 的 `Sync:` 沒翻、pl 把產品名翻成 `Dysk Google`
-   （全部語系裡只有 pl 這樣，pt-rBR/es/tr/de/ru 都保留 `Google Drive`）——
-   依規則 34／35 一併修正，並補進 override 表（pl 4 條）。
-
-另外把 `audit.py` 補了三項它原本查不到的檢查（這正是上一条能藏這麼久的原因）：
-- **B2 標記逐條一致**：先把值「解一層」（等同 Android 實際取到的文字）再比對標記集合，
-  這樣 `&lt;b&gt;` 這類「實體化標記」才會進入比較（舊 B 項只打 XML 原始文字，兩邊都匹配不到、永遠綠）。
-- **雙層跳脫偵測**：解一層之後還殘留 `&lt; &gt; &amp; &quot;` 就直接判 ERROR。
-- **分段換行數比對**：原文引號內的真實換行數量要逐條相同。
-同時擄正了 `merge-l10n.py` 的「上游來源」路徑：原本 `ups` 直接讀輸出目錄
-`app-patched/res/values-<語系>`，重跑第二次會把自己上一次的成品當成上游，缺漏檢查就此變假綠燈；
-現在改成讀 pristine 快照 `build-0.25.2/upstream-res/res`（`apktool d -s -o upstream-res patched-106.apk`）。
-
-## 重跑步驟（下次補翻照這走，別手改 APK）
-```sh
-# 【只改譯文】從步驟 4) 開始即可；步驟 1)~3) 只在需要重打 lithiumpatch 補丁時才跑。
-cd ~/Downloads/lithium-l10n
-
-# 1) 打 lithiumpatch 補丁（上游來源＝build-0.25.2/upstream-106.apk）
-#    注意：--apktool / --apksigner 的預設值是相對路徑 lib/*.jar，所以必須在 lithiumpatch 目錄裡跑。
-export LITH_KS_PASS="$(cat ~/Downloads/lithium-l10n/KEYSTORE-PASS.local)"   # 金鑰密碼不入倉
-cd build-0.25.2/lithiumpatch && go build -o bin/lithiumpatch .        # 建置（無頂層 Makefile；走 justfile）
-./bin/lithiumpatch -k ~/.android/lithium-l10n.keystore \
-  --keystore-alias lithium-l10n --keystore-passphrase "$LITH_KS_PASS" \
-  --add-fonts fonts -d ../patch-diff-106.diff \
-  -o ../patched-106.apk ../upstream-106.apk                            # 30 個補丁全跑，成功日誌見 run4.log
-
-# 2) 解包（app-patched＝完整解包、會改；upstream-res＝只解資源，當「上游基準」用）
-cd .. && apktool d -f -o app-patched patched-106.apk
-apktool d -f -s -o upstream-res patched-106.apk
-
-# 3) 把補丁硬編碼的英文介面字串轉成 @string 資源（只動 values/，會覆寫 res/values/strings.xml）
+# 1) 把補丁寫死的英文轉成 @string
 python3 localize-patch-strings.py
 
-# 4) 合併全語系翻譯（先報缺漏、再寫入；有缺漏 --report 會 exit 1）
-cd .. && python3 merge-l10n.py --report
-python3 merge-l10n.py --write                  # 寫入 build-0.25.2/app-patched/res/values-<語系>/
+# 2) 合併全語系（先檢查，再寫入）
+python3 merge-l10n.py --report
+python3 merge-l10n.py --write
 
-# 5) 審計：ERROR 必須 0（WARN 屬人工判斷項）
-python3 audit.py build-0.25.2/app-patched/res
+# 3) 審計：ERROR 必須 0
+python3 audit.py build-0.26.0.2/app-patched/res
 
-# 6) 重建 → 對齊 → 簽名（v1+v2+v3）→ 驗收
-cd build-0.25.2 && apktool b -o unaligned-107.apk app-patched
-zipalign -f 4 unaligned-107.apk aligned-107.apk
-apksigner sign --ks ~/.android/lithium-l10n.keystore --ks-key-alias lithium-l10n \
-  --ks-pass pass:"$LITH_KS_PASS" --key-pass pass:"$LITH_KS_PASS" \
-  --min-sdk-version 21 --max-sdk-version 10000 \
-  --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
-  --out "Lithium-Pro-v0.25.2_build_107-zhTW補齊-lithiumpatch-重簽名.apk" aligned-107.apk
-apksigner verify -v --min-sdk-version 21 <apk>   # v1/v2/v3 必須三個 true（min-sdk-version 21 不能省）
-aapt2 dump resources <apk> | grep -c '(zh-rTW) ' # 各語系條數要相同（本輪 475）
-rm -f aligned-107.apk                             # 對齊後的中間檔可丟；unaligned 留著可重簽
+# 4) 重建（需在含 apktool/zipalign/apksigner 與 l10n keystore 的環境）
+#    cd build-0.26.0.2 && apktool b -o unaligned-111.apk app-patched
+#    zipalign -f 4 unaligned-111.apk aligned-111.apk
+#    apksigner sign --ks ~/.android/lithium-l10n.keystore --ks-key-alias lithium-l10n \
+#      --ks-pass pass:"$LITH_KS_PASS" --key-pass pass:"$LITH_KS_PASS" \
+#      --min-sdk-version 21 --max-sdk-version 10000 \
+#      --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+#      --out Lithium-Pro-v0.26.0.2_build_111-zhTW-lithiumpatch-resigned.apk aligned-111.apk
 ```
-譯文來源：`translations-0.25.2.json`（本輪新寫／改寫，186 條）→ `prev-102/res`（上一版成品，
-僅在英文未變動時沿用）→ `upstream-res/res`（上游 0.25.1 自帶）。術語依 `lith-glossary.md`。
-**兩份 `translations-0.25.2.json`（頂層與 `build-0.25.2/`）必須同步**，`merge-l10n.py` 讀的是
-`build-0.25.2/` 那一份；改完頂層記得 `cp` 過去（兩份是同一份副本，目前 MD5 相同）。
-lithiumpatch 編好的執行檔放在 `build-0.25.2/lithiumpatch/bin/`（`lithiumpatch`、`patchdir`）。
-
-## ⚠️ 安裝注意事項（第 3 版）
-- **金鑰與 102 版相同**（SHA-256 完全一致，已實測比對），所以：
-  - 手機上裝的是我们上一版（build 102）→ **直接覆蓋安裝**即可，書單／進度／書籤／註解會保留。
-  - 手機上還是别人那個 `CN=蓝鲨` 簽的 0.25.0 名人版 → **簽章不同，不能覆蓋**，Android 會報
-    `INSTALL_FAILED_UPDATE_INCOMPATIBLE`。此時只能：
-    1. 先在 app 內「設定 → 備份／匯出註解」把註解匯出（書檔本身是檔案，不會不見）；
-    2. 解除安裝舊版（app 資料庫會被清掉：書單、閱讀進度、書籤、註解）；
-    3. 安裝這次的 107 版，再匯回註解。
-- 不能「降版」安裝：107 之後若又拿到 106／102 的包，要先卸再裝。
-- 本包是 lithiumpatch 重組包，`Google Drive` 同步要用**自行建立的 Google APIs 專案**：
-  簽名指紋 `1B:B4:C8:F4:D6:6F:12:89:F4:7C:E2:34:94:7B:BE:0A:D4:A9:DA:3F` 需要被加進
-  有 Drive API 權限的 Google API 專案，否則同步會登不進去（lithiumpatch 執行日誌有提示）。
-- minSdk 被抬到 26：Android 8.0 以下的機器裝不了（RMX3366 不受影響）。
-
-## 尚未驗證（需要真機）
-- 切到「中國台灣／中國港澳」後介面是否全繁中；pl/pt-rBR 等 6 語系的 rendering。
-- `pro_welcome_message`／`book_not_found_error_message` 的粗體與斷行是否如預期（本輪是把
-  「多逃一層／真標籤」修回「實體」，離線已驗證值與英文逐條相同，但沒有真機截圖佐證）。
-- 複數句（1 本／3 本）顯示。
+`localize-patch-strings.py` 與 `merge-l10n.py` 預設讀取倉庫目錄下的 `build-0.26.0.2/`
+（可用環境變數 `LITHIUM_BUILD_DIR` 覆寫）。
 
 ---
+
+# 歷史：第 3 版（0.25.2 / build 107，已完成當年版）
+
+- 上游 `0.25.1(106)` + `pgaskin/lithiumpatch` + 全語系翻譯，版本號 0.25.2 / versionCode 107，
+  以 `lithium-l10n.keystore` 重簽（v1+v2+v3），憑證 SHA-256
+  `8D:D7:29:E1:42:CA:12:E1:61:50:82:70:8B:0B:C1:86:38:2B:8E:3D:B9:5C:8B:30:49:2B:4F:C2:0A:87:50:ED`。
+- Release：`v0.25.2-build107`，資產 `Lithium-Pro-v0.25.2_build_107-zhTW-lithiumpatch-resigned.apk`
+  （28,291,261 bytes，MD5 `0445ce889ac87bce9c26acf61d5cf533`，
+  SHA-256 `a108839e8594d1fc641fa1ccf68ac6093c7f1b58dd2b550e49d46b3694649d67`）。
+- 舊版相容補丁檔名 `lithiumpatch-0.25.1-compat.patch` 與舊譯文表
+  `translations-0.25.2.json` 已由本輪 0.26.0.2 的檔案取代（可由 git 歷史取得）。
 
 # 歷史：第 2 版（2026-10-22，0.25.0 / build 102）
 

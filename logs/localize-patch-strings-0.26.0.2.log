@@ -1,0 +1,7 @@
+  res/layout/empty_series.xml: no_books_series×1
+  res/layout/fragment_display_settings.xml: display_settings_content_invert×1, display_settings_content_invert_images×1, display_settings_content_invert_page×1
+  res/layout/series_list_header.xml: series_title×1
+  res/menu/reader.xml: action_invert_rotation×1
+  res/xml/preferences.xml: pref_category_dict×1, pref_disable_dictionaries_title×1, pref_dict_examples_title×1, pref_dict_word_info_title×1, pref_dict_small_font_title×1, pref_no_page_animation_title×1, pref_fullscreen_bleed_title×1, pref_hide_library_footer_title×1, pref_hide_reader_footer_title×1, pref_hyphenation_title×1, pref_progress_badge_title×1, pref_series_in_drawer_title×1, pref_series_metadata_title×1
+
+新增 19 個字串資源並改寫引用完成。

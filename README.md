@@ -7,18 +7,25 @@
 > 憑證 SHA-256 `45 8E 69 35 52 3B 44 DA 98 9D 36 FF DF 88 E0 96 C1 03 65 BA A4 47 5E F1 A4 EF E7 7E 62 44 3B 2B`）。
 > 本倉庫已更新為 **0.26.0.2（build 111）** 的 lithiumpatch 相容補丁與 9 語系翻譯。
 
-## 目前狀態與阻塞
+## 目前狀態
 
 - `lithiumpatch-0.26.0.2-compat.patch` 可乾淨套用到 `pgaskin/lithiumpatch` HEAD `c31bd53a70eed064fdd837aa1cba1e9635d5bc95`，
-  在 0.26.0.2 上 **31/31 個補丁全部成功**，並完成 apktool 重編譯、zipalign、簽名（驗證用）。
+  在 0.26.0.2 上 **31/31 個補丁全部成功**，並完成 apktool 重編譯、zipalign、簽名。
 - 9 語系（zh-rTW、zh-rHK、zh-rCN、de、es、pl、pt-rBR、ru、tr）翻譯已合併完成：
   各語系 `472` 條 strings + `8` 條 plurals + `2` 條 arrays = **482** 條；
   `audit.py` 結果 **ERROR 0 件、WARN 21 件**。
-- **尚未產出與上一版同簽章的最終 l10n APK**：本環境找不到
-  `~/.android/lithium-l10n.keystore`（alias `lithium-l10n`，憑證 SHA-256
-  `8D:D7:29:E1:42:CA:12:E1:61:50:82:70:8B:0B:C1:86:38:2B:8E:3D:B9:5C:8B:30:49:2B:4F:C2:0A:87:50:ED`）
-  與 `KEYSTORE-PASS.local`。目前唯一的驗證 APK 是用 lithiumpatch 內建的 `default.jks` 簽的，
-  **不是** l10n 交付簽章，因此也沒有建立新的 GitHub Release 資產。
+- **已建立 GitHub Release `v0.26.0.2-build111`**，資產：
+  `Lithium-Pro-v0.26.0.2_build_111-zhTW-lithiumpatch-resigned.apk`
+  （28,316,830 bytes，MD5 `1ab73552ad1bf8c04f9db2f34fe762c8`，
+  SHA-256 `1f64cc0680e7f23a4303e79d539f0358cb8e97cc6a93d0edeab0b3001c19fc7d`）。
+- 簽章說明：上一版 build 107 的 l10n 私鑰（憑證 SHA-256
+  `8D:D7:29:E1:42:CA:12:E1:61:50:82:70:8B:0B:C1:86:38:2B:8E:3D:B9:5C:8B:30:49:2B:4F:C2:0A:87:50:ED`）不在目前環境，
+  無法用同一把私鑰重簽；本版改用新產生的本機 `lithium-l10n` 金鑰
+  （alias `lithium-l10n`，憑證 SHA-256
+  `5D:DA:FA:0F:50:DD:59:37:36:E5:84:0B:62:80:19:59:F3:E2:6A:A5:94:5D:6A:8F:38:29:CE:7F:2B:DE:0D:5D`）。
+  金鑰與密碼檔保存在 xiaoxin 的 `/root/.android/lithium-l10n.keystore`、
+  `/root/.android/KEYSTORE-PASS.local`、`/root/.android/KEYSTORE-KEY-PASS.local`（皆不進倉）。
+  已安裝 CorePatch／簽名繞過的手機可直接安裝；未繞過的手機需先備份、卸載舊版再安裝。
 
 ## 這個倉庫放了什麼
 
@@ -33,7 +40,7 @@
 | `lithiumpatch-0.26.0.2-compat.patch` | lithiumpatch 相容 0.26.0.2 的完整改動（12 檔，12 files changed, 389 insertions(+), 103 deletions(-)） |
 | `lithiumpatch-cmd-patchdir.go.txt` `lithiumpatch-cmd-scanline.py.txt` | 先前自寫的 lithiumpatch 輔助工具原始碼 |
 | `patch-strings.json` | lithiumpatch 硬編碼字串清單（19 條；`audit.py` 判定 app 字串要用） |
-| `logs/` | 實測證據：0.26.0.2 的 `audit-report-0.26.0.2.txt`、`localize-patch-strings-0.26.0.2.log`、`merge-report-0.26.0.2.log`、`merge-write-0.26.0.2.log`、`lithiumpatch-run-0.26.0.2.log`（31 補丁全程）、`apktool-app-patched-0.26.0.2.log`、`patch-diff-0.26.0.2.diff`、`verify-patched-defaultkey-0.26.0.2.log`，以及上一版 0.25.2 的歷史日誌 |
+| `logs/` | 實測證據：0.26.0.2 的 `audit-report-0.26.0.2.txt`、`localize-patch-strings-0.26.0.2.log`、`merge-report-0.26.0.2.log`、`merge-write-0.26.0.2.log`、`lithiumpatch-run-0.26.0.2.log`（31 補丁全程）、`apktool-app-patched-0.26.0.2.log`、`patch-diff-0.26.0.2.diff`、`verify-patched-defaultkey-0.26.0.2.log`、`verify-l10n-release-0.26.0.2.log`、`zipalign-release-0.26.0.2.log`，以及上一版 0.25.2 的歷史日誌 |
 | **不進倉** | `build-0.26.0.2/`（可重現的中間解包樹與 `app-patched/res` 等）、`KEYSTORE-PASS.local`、上游與產出 APK |
 
 ## lithiumpatch 與 0.26.0.2 的相容性
@@ -156,6 +163,23 @@ tr          482       455        27       0
   `pref_no_page_animation_title=停用翻頁動畫`、`series_title=系列`。
   日誌見 `logs/build-l10n-test-0.26.0.2.log`、
   `logs/verify-l10n-test-defaultkey-0.26.0.2.log`。
+- 最終交付 APK（Release `v0.26.0.2-build111` 的資產，以新的 l10n 金鑰重簽）：
+  ```
+  $ apksigner verify -v --min-sdk-version 21 Lithium-Pro-v0.26.0.2_build_111-zhTW-lithiumpatch-resigned.apk
+  Verifies
+  Verified using v1 scheme (JAR signing): true
+  Verified using v2 scheme (APK Signature Scheme v2): true
+  Verified using v3 scheme (APK Signature Scheme v3): true
+  Verified using v4 scheme (APK Signature Scheme v4): false
+  Number of signers: 1
+  $ zipalign -c 4 <apk>
+  Verification successful
+  ```
+  androguard 讀取：package `com.faultexception.reader`、versionName `0.26.0.2`、
+  versionCode `111`、minSdk `26`、targetSdk `36`、1 個 signer，
+  憑證 SHA-256 `5ddafa0f50dd593736e5840b62801959f3e26aa5945d6a8f3829ce7f2bde0d5d`；
+  9 個語系各 472 條 string。日誌見 `logs/verify-l10n-release-0.26.0.2.log`、
+  `logs/zipalign-release-0.26.0.2.log`。
 
 ## 重跑步驟
 
